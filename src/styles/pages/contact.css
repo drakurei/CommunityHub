@@ -1,0 +1,23 @@
+.contact {
+  max-width: 44rem;
+}
+
+.contact-result {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: var(--space-4);
+}
+
+.contact-result__text {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

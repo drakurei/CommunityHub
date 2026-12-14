@@ -1,0 +1,82 @@
+:root {
+  /* Palette imposée */
+  --bg: #FBF5EF;
+  --surface: #F6E6E2;
+  --rose-light: #F1D3D2;
+  --rose: #D99A9E;
+  --coral: #D9594F;
+  --primary: #A3221B;
+  --dark: #5C1513;
+  --text-soft: #8A3B3E;
+
+  /* Rôles dérivés de la palette */
+  --paper: #FFFCF9;
+  --hairline: rgba(92, 21, 19, 0.12);
+  --hairline-strong: rgba(92, 21, 19, 0.22);
+  --primary-hover: #8C1C16;
+  --primary-press: #761712;
+  --focus-ring: 0 0 0 3px rgba(217, 89, 79, 0.35);
+  --success: #3F6B3A;
+  --success-surface: #E7EFE1;
+
+  /* Typographie : polices hébergées dans le projet, avec des solutions de secours */
+  --font-display: 'Archivo Variable', 'Arial Black', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-body: 'Figtree Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.4vw, 2.625rem);
+  --text-hero: clamp(1.875rem, 1.1rem + 3.2vw, 4rem);
+
+  /* Espacements sur une grille de 4 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Angles droits partout : seuls les avatars restent ronds */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
+
+  --shadow-sm: 0 1px 2px rgba(92, 21, 19, 0.06);
+  --shadow-md: 0 8px 24px rgba(92, 21, 19, 0.08);
+  --shadow-lg: 0 16px 40px rgba(60, 10, 8, 0.16);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+
+  --container: 1200px;
+  --header-height: 76px;
+
+  /* Bootstrap reprend la palette pour les rares composants utilisés */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--dark);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--hairline);
+  --bs-primary: var(--primary);
+  --bs-primary-rgb: 163, 34, 27;
+  --bs-link-color: var(--primary);
+  --bs-link-color-rgb: 163, 34, 27;
+  --bs-link-hover-color: var(--dark);
+  --bs-link-hover-color-rgb: 92, 21, 19;
+  --bs-border-radius: var(--radius-md);
+  --bs-focus-ring-color: rgba(217, 89, 79, 0.35);
+}

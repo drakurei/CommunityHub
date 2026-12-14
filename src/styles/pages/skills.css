@@ -1,0 +1,72 @@
+/* Les lignes .skill-item sont stylées dans home.css (composant partagé). */
+.skill-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.skill-filters__label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.skill-filters__input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.skill-filters__input .field__control {
+  flex: 1;
+}
+
+.skills-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.skills-workspace__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+.skill-form {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.skill-form .field {
+  width: 100%;
+}
+
+.premium-required {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-6);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-soft);
+}
+
+.premium-required__title {
+  color: var(--dark);
+  font-size: var(--text-md);
+}
+
+@media (max-width: 767px) {
+  .skill-filters,
+  .skills-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-workspace {
+    gap: var(--space-8);
+  }
+}
