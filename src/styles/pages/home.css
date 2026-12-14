@@ -80,9 +80,9 @@
 .home-hero__title {
   color: var(--dark);
   font-size: var(--text-hero);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 /* Mot clé souligné d'un trait corail épais */
@@ -99,8 +99,8 @@
   max-width: 32rem;
   margin-top: var(--space-6);
   color: var(--text-soft);
-  font-size: var(--text-md);
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 .home-hero__actions {
@@ -189,20 +189,20 @@
    Chaque section est un panneau arrondi, d'une teinte différente,
    qui recouvre le bas du panneau précédent. */
 .home {
-  --panel-overlap: 48px;
+  --panel-overlap: 32px;
 }
 
 .home-panel {
   position: relative;
   margin-top: calc(-1 * var(--panel-overlap));
-  padding: calc(var(--space-24) + var(--space-4)) 0 calc(var(--space-24) + var(--panel-overlap));
+  padding: var(--space-20) 0 calc(var(--space-20) + var(--panel-overlap));
   border-radius: var(--panel-overlap) var(--panel-overlap) 0 0;
   box-shadow: 0 -12px 32px rgba(92, 21, 19, 0.06);
 }
 
 /* Le dernier panneau rejoint le pied de page sans arrondi qui dépasse */
 .home-panel:last-child {
-  padding-bottom: var(--space-24);
+  padding-bottom: var(--space-20);
 }
 
 .home-panel--cream {
@@ -235,11 +235,11 @@
 }
 
 .panel-title {
-  max-width: 16ch;
+  max-width: 20ch;
   font-size: var(--text-2xl);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .panel-lead {
@@ -332,7 +332,7 @@
 .step {
   position: relative;
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: var(--space-5);
   padding-bottom: var(--space-8);
 }
@@ -341,19 +341,19 @@
 .step:not(:last-child)::after {
   content: '';
   position: absolute;
-  top: 56px;
+  top: 48px;
   bottom: 0;
-  left: 27px;
-  width: 2px;
+  left: 23px;
+  width: 1.5px;
   background: rgba(241, 211, 210, 0.2);
 }
 
 .step__marker {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 2px solid var(--coral);
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--coral);
   border-radius: 50%;
   color: var(--bg);
   font-family: var(--font-display);
@@ -367,7 +367,8 @@
   margin: var(--space-3) 0 var(--space-2);
   color: var(--bg);
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
+  font-weight: 600;
 }
 
 .step__title svg {
@@ -414,7 +415,7 @@
 .skills-showcase__photo {
   width: 100%;
   aspect-ratio: 3 / 4;
-  margin-top: calc(-1 * (var(--space-24) + var(--space-20)));
+  margin-top: calc(-1 * (var(--space-20) + var(--space-16)));
   object-fit: cover;
   border: 8px solid var(--paper);
   border-radius: var(--radius-xl);
@@ -505,19 +506,18 @@
 }
 
 .join__title {
-  max-width: 14ch;
+  max-width: 20ch;
   color: var(--dark);
-  font-size: var(--text-hero);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .join__text {
   max-width: 40ch;
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   color: var(--dark);
-  font-size: var(--text-md);
 }
 
 .join__actions {
@@ -536,7 +536,7 @@
   }
 
   .home-hero__title {
-    font-size: clamp(2.75rem, 1rem + 4vw, 4.25rem);
+    font-size: clamp(2.25rem, 1.4rem + 2vw, 3.25rem);
   }
 
   .home-hero__actions {
