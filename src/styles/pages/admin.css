@@ -1,0 +1,138 @@
+.admin {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.admin-section-title {
+  margin-bottom: var(--space-3);
+}
+
+.admin-split {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.admin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-list li {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.admin-list__number {
+  font-family: var(--font-mono);
+  color: var(--text-soft);
+}
+
+.admin-category-form {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.admin-category-form .field {
+  width: 100%;
+}
+
+.admin-search {
+  max-width: 24rem;
+  margin-bottom: var(--space-3);
+}
+
+.member-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.member-row {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.member-row__identity {
+  display: grid;
+}
+
+.member-row__identity span,
+.member-row__email,
+.member-row__note {
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.member-row__status::before {
+  content: 'Statut : ';
+  font-family: var(--font-mono);
+  color: var(--text-soft);
+}
+
+.member-row__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.member-row__action select {
+  flex: 1 1 10rem;
+  width: auto;
+}
+
+.member-row__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.member-row__confirm p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.member-row__note {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .admin-split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .member-row {
+    grid-template-columns: 1.2fr 1.4fr 0.8fr 1.6fr;
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  .member-row__status::before {
+    content: none;
+  }
+
+  .member-row__note,
+  .member-row__confirm,
+  .member-row__error {
+    grid-column: 1 / -1;
+  }
+}
