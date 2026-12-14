@@ -1,9 +1,90 @@
 import { api } from './api'
 import { toList } from '../utils/apiData'
+import { isAdmin } from '../utils/userRoles'
+
+// Les noms de champs de l'API ne sont pas encore confirmés : toutes les
+// suppositions sont regroupées dans les petites fonctions ci-dessous.
+// À vérifier quand l'API répondra.
+
+export function getCategoryName(event) {
+  return event.category_name ?? event.category?.name
+}
+
+export function getCreatorId(event) {
+  return event.creator_id ?? event.user_id ?? event.creator?.id
+}
+
+export function getCreatorName(event) {
+  return event.creator_pseudo ?? event.organizer_pseudo ?? event.pseudo ?? event.creator?.pseudo
+}
+
+export function getRegisteredCount(event) {
+  const count = event.participants_count ?? event.registered_count ?? event.participants?.length
+  return count === undefined || count === null ? null : Number(count)
+}
+
+export function getMessageAuthor(message) {
+  return message.pseudo ?? message.user_pseudo ?? message.user?.pseudo
+}
+
+export function getMessageText(message) {
+  return message.message ?? message.content
+}
+
+// Seul le créateur ou un administrateur peut modifier un événement.
+export function canEditEvent(event, user) {
+  if (!event || !user) return false
+  if (isAdmin(user)) return true
+  const creatorId = getCreatorId(event)
+  return creatorId !== undefined && creatorId !== null && String(creatorId) === String(user.id)
+}
+
+export function isEventPast(event, now = new Date()) {
+  const end = new Date(String(event.end_date ?? event.start_date).replace(' ', 'T'))
+  return !Number.isNaN(end.getTime()) && end < now
+}
+
+// Retire les filtres vides pour ne pas polluer l'URL de la requête.
+function cleanFilters(filters) {
+  return Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== '' && value != null))
+}
 
 // Filtres acceptés par l'API : category_id, q, type, price_type,
 // date_filter, creator_id, registered_user_id. Ils se combinent.
 export async function getEvents(filters = {}) {
-  const payload = await api.get('/events/index.php', filters)
+  const payload = await api.get('/events/index.php', cleanFilters(filters))
   return toList(payload.data, 'events')
+}
+
+// Renvoie l'événement et ses messages (s'ils sont dans la réponse).
+export async function getEvent(id) {
+  const payload = await api.get('/events/show.php', { id })
+  const event = payload.data?.event ?? payload.data
+  const messages = toList(payload.data?.messages ?? event?.messages)
+  return { event, messages }
+}
+
+function getSavedEventId(payload) {
+  return payload.data?.event?.id ?? payload.data?.id ?? payload.data?.event_id
+}
+
+export async function createEvent(values) {
+  const payload = await api.post('/events/store.php', values)
+  return { id: getSavedEventId(payload), message: payload.message }
+}
+
+export async function updateEvent(id, values) {
+  const payload = await api.post('/events/update.php', { ...values, id })
+  return { id: getSavedEventId(payload) ?? id, message: payload.message }
+}
+
+// paymentMethod : 'stripe' (paiement simulé) ou 'cheque'.
+export async function registerToEvent(eventId, paymentMethod) {
+  const payload = await api.post('/events/register.php', { event_id: eventId, payment_method: paymentMethod })
+  return { message: payload.message }
+}
+
+export async function sendEventMessage(eventId, message) {
+  const payload = await api.post('/events/message.php', { event_id: eventId, message })
+  return { message: payload.message }
 }
