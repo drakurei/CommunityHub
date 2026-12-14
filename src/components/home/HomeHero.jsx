@@ -39,15 +39,15 @@ export default function HomeHero({ isAuthenticated, nextEvent }) {
           </p>
           <div className="home-hero__actions">
             {isAuthenticated ? (
-              <Button to="/dashboard" variant="light">
+              <Button to="/dashboard" variant="primary">
                 Mon tableau de bord
               </Button>
             ) : (
-              <Button to="/register" variant="light">
+              <Button to="/register" variant="primary">
                 Rejoindre la communauté
               </Button>
             )}
-            <Button to="/events" variant="outline-light">
+            <Button to="/events" variant="secondary">
               Voir les événements
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </Button>
