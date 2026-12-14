@@ -1,12 +1,12 @@
-/* ---------- Hero en aplat bordeaux ---------- */
+/* ---------- Hero sur fond rose poudré ---------- */
 .home-hero {
   position: relative;
   overflow: hidden;
-  /* Le hero remonte sous l'en-tête flottant pour que le bordeaux l'entoure */
+  /* Le hero remonte sous l'en-tête flottant pour que son fond l'entoure */
   margin-top: calc(-1 * var(--header-height));
   padding: calc(var(--header-height) + var(--space-12)) 0 var(--space-16);
-  background: var(--primary);
-  color: var(--bg);
+  background: var(--surface);
+  color: var(--dark);
   /* Le hero occupe toujours tout l'écran, quelle que soit sa hauteur
      (svh tient compte des barres du navigateur sur mobile) */
   display: flex;
@@ -19,17 +19,30 @@
   width: 100%;
 }
 
-/* Un grand cercle corail en fond, repris du logo */
-.home-hero::before {
+/* Deux cercles en fond, repris du logo : un disque plein et un contour */
+.home-hero::before,
+.home-hero::after {
   content: '';
   position: absolute;
-  right: -180px;
-  bottom: -260px;
-  width: 640px;
-  height: 640px;
   border-radius: 50%;
-  border: 2px solid rgba(217, 89, 79, 0.55);
   pointer-events: none;
+}
+
+.home-hero::before {
+  top: 50%;
+  right: max(-160px, calc((100vw - var(--container)) / 2 - 260px));
+  width: 760px;
+  height: 760px;
+  background: var(--rose-light);
+  transform: translateY(-45%);
+}
+
+.home-hero::after {
+  left: -200px;
+  bottom: -340px;
+  width: 560px;
+  height: 560px;
+  border: 2px solid rgba(217, 89, 79, 0.35);
 }
 
 .home-hero__grid {
@@ -48,8 +61,9 @@
   margin-bottom: var(--space-6);
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  background: rgba(251, 245, 239, 0.14);
-  color: var(--rose-light);
+  background: var(--paper);
+  color: var(--primary);
+  box-shadow: 0 0 0 1px var(--hairline);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -63,7 +77,7 @@
 }
 
 .home-hero__title {
-  color: var(--bg);
+  color: var(--dark);
   font-size: var(--text-hero);
   font-weight: 700;
   line-height: 0.98;
@@ -73,7 +87,7 @@
 /* Mot clé souligné d'un trait corail épais */
 .home-hero__title em {
   font-style: normal;
-  color: var(--rose-light);
+  color: var(--primary);
   text-decoration: underline;
   text-decoration-color: var(--coral);
   text-decoration-thickness: 0.12em;
@@ -83,7 +97,7 @@
 .home-hero__lead {
   max-width: 32rem;
   margin-top: var(--space-6);
-  color: var(--rose-light);
+  color: var(--text-soft);
   font-size: var(--text-md);
   line-height: 1.65;
 }
@@ -111,7 +125,7 @@
   /* La photo suit la hauteur d'écran, dans des limites raisonnables */
   height: clamp(360px, 62vh, 600px);
   margin-left: auto;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-collage__second {
@@ -121,7 +135,8 @@
   width: 46%;
   height: auto;
   aspect-ratio: 4 / 3;
-  border: 6px solid var(--primary);
+  border: 6px solid var(--paper);
+  box-shadow: var(--shadow-md);
   transform: rotate(-4deg);
 }
 
