@@ -27,6 +27,14 @@ describe('services/api', () => {
     expect(options.body).toBe(JSON.stringify({ login: 'mathieu' }))
   })
 
+  it('regroupe dans `data` les données que l’API renvoie à la racine', async () => {
+    mockFetchResponse(200, { success: true, user: { id: 7, pseudo: 'azerty' } })
+
+    const payload = await api.get('/users/me.php')
+
+    expect(payload.data).toEqual({ user: { id: 7, pseudo: 'azerty' } })
+  })
+
   it("ajoute le token d'authentification quand il existe", async () => {
     storeToken('abc123')
     mockFetchResponse(200, { success: true })

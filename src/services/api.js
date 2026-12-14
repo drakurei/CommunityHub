@@ -106,7 +106,16 @@ export async function apiRequest(path, { method = 'GET', body, params } = {}) {
     })
   }
 
-  return { ...payload, message: repairEncoding(payload?.message) }
+  return { ...payload, data: extractData(payload), message: repairEncoding(payload?.message) }
+}
+
+// L'API renvoie ses données à la racine de la réponse
+// (par exemple { success, categories: [...] }) et non dans un champ `data`.
+// On les regroupe dans `data` pour que tous les services les lisent au même endroit.
+export function extractData(payload) {
+  if (payload?.data !== undefined) return payload.data
+  const { success: _success, message: _message, errors: _errors, ...data } = payload ?? {}
+  return data
 }
 
 export const api = {
