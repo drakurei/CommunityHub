@@ -62,7 +62,7 @@
   --duration-slow: 400ms;
 
   --container: 1200px;
-  --header-height: 68px;
+  --header-height: 84px;
 
   /* Bootstrap reprend la palette pour les rares composants utilisés */
   --bs-body-font-family: var(--font-body);
