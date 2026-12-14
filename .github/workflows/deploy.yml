@@ -36,7 +36,7 @@ jobs:
           VITE_BASE_PATH: /CommunityHub/
           VITE_API_URL: https://qyklv804.webmo.me/communityhub_api
           # La clé est stockée dans les secrets du dépôt, jamais dans le code.
-          VITE_PROJECT_KEY: ${{ secrets.VITE_PROJECT_KEY }}
+          VITE_PROJECT_KEY: ${{ secrets.CLE_COMMUNITYHUB }}
 
       # GitHub Pages ne connaît pas les routes de React Router :
       # la page 404 renvoie vers l'application, qui affiche la bonne page.
