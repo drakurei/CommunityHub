@@ -7,11 +7,6 @@ export const USER_STATUS = {
   ADMIN: 3,
 }
 
-export const PUBLIC_STATUS_OPTIONS = [
-  { value: USER_STATUS.USER, label: 'Membre', hint: 'Participer aux événements et échanger' },
-  { value: USER_STATUS.ORGANIZER, label: 'Organisateur', hint: 'Proposer et animer des événements' },
-]
-
 export function getStatusLabel(statusId) {
   const labels = {
     [USER_STATUS.USER]: 'Membre',
@@ -31,6 +26,12 @@ export function isOrganizer(user) {
 
 export function isPremium(user) {
   return Boolean(Number(user?.is_premium ?? user?.premium ?? 0))
+}
+
+// Règle du TP : on s'inscrit toujours comme membre. Le statut organisateur
+// est attribué par un administrateur, et seulement à un membre premium.
+export function canBecomeOrganizer(user) {
+  return isPremium(user)
 }
 
 export function getDisplayName(user) {

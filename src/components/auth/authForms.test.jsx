@@ -81,6 +81,13 @@ describe('RegisterForm', () => {
     expect(password).toHaveAttribute('type', 'password')
   })
 
+  it('ne propose pas de s’inscrire comme organisateur', () => {
+    renderWithProviders(<RegisterForm onSuccess={vi.fn()} />, { preloadedState: guestState })
+
+    expect(screen.queryByLabelText(/Organisateur/)).not.toBeInTheDocument()
+    expect(screen.getByText(/passez d’abord premium/)).toBeInTheDocument()
+  })
+
   it("envoie les données des quatre étapes avec l'avatar choisi, sans la confirmation", async () => {
     globalThis.fetch = vi.fn().mockResolvedValue({
       ok: true,
@@ -91,7 +98,6 @@ describe('RegisterForm', () => {
     renderWithProviders(<RegisterForm onSuccess={onSuccess} />, { preloadedState: guestState })
 
     await fillAccountStep()
-    await userEvent.click(screen.getByLabelText(/Organisateur/))
     await next()
 
     await screen.findByRole('heading', { name: /Votre identité/ })
@@ -116,7 +122,7 @@ describe('RegisterForm', () => {
     expect(body).toMatchObject({
       pseudo: 'mathieu',
       email: 'test@test.fr',
-      user_status_id: 2,
+      user_status_id: 1,
       postal_code: '75000',
       avatar: thirdAvatar.value,
     })

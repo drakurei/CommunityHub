@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import CategoriesPanel from './CategoriesPanel'
 import MembersPanel from './MembersPanel'
@@ -43,7 +43,8 @@ describe('CategoriesPanel', () => {
 describe('MembersPanel', () => {
   const users = [
     { id: 1, pseudo: 'admin', email: 'a@a.fr', user_status_id: 3 },
-    { id: 2, pseudo: 'lea', email: 'lea@a.fr', user_status_id: 1 },
+    { id: 2, pseudo: 'lea', email: 'lea@a.fr', user_status_id: 1, is_premium: 1 },
+    { id: 3, pseudo: 'tom', email: 'tom@a.fr', user_status_id: 1, is_premium: 0 },
   ]
 
   it('désactive la modification de son propre statut', async () => {
@@ -67,5 +68,15 @@ describe('MembersPanel', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Confirmer' }))
     expect(updateUserStatus).toHaveBeenCalledWith(2, 2)
+  })
+
+  it('réserve le statut organisateur aux membres premium', async () => {
+    getUsers.mockResolvedValue(users)
+    renderWithProviders(<MembersPanel />, { preloadedState: admin })
+
+    const tomSelect = await screen.findByLabelText('Nouveau statut de tom')
+    expect(within(tomSelect).getByRole('option', { name: /Organisateur/ })).toBeDisabled()
+    const leaSelect = screen.getByLabelText('Nouveau statut de lea')
+    expect(within(leaSelect).getByRole('option', { name: 'Organisateur' })).toBeEnabled()
   })
 })
