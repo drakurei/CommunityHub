@@ -36,17 +36,52 @@ describe('LoginForm', () => {
 })
 
 describe('RegisterForm', () => {
+  const fill = (label, value) => userEvent.type(screen.getByLabelText(label), value)
+  const next = () => userEvent.click(screen.getByRole('button', { name: 'Continuer' }))
+
+  async function fillAccountStep() {
+    await fill(/^Pseudo/, 'mathieu')
+    await fill(/Adresse e-mail/, 'test@test.fr')
+    await fill(/^Mot de passe/, 'password123')
+    await fill(/Confirmer le mot de passe/, 'password123')
+  }
+
+  it('reste sur la première étape tant que les champs ne sont pas valides', async () => {
+    renderWithProviders(<RegisterForm onSuccess={vi.fn()} />, { preloadedState: guestState })
+
+    await next()
+
+    expect(await screen.findByText('Choisissez un pseudo.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Votre compte/ })).toBeInTheDocument()
+  })
+
   it('vérifie que les deux mots de passe correspondent', async () => {
     renderWithProviders(<RegisterForm onSuccess={vi.fn()} />, { preloadedState: guestState })
 
-    await userEvent.type(screen.getByLabelText(/^Mot de passe/), 'password123')
-    await userEvent.type(screen.getByLabelText(/Confirmer le mot de passe/), 'autrechose')
-    await userEvent.click(screen.getByRole('button', { name: 'Créer mon compte' }))
+    await fill(/^Mot de passe/, 'password123')
+    await fill(/Confirmer le mot de passe/, 'autrechose')
+    await next()
 
     expect(await screen.findByText('Les deux mots de passe ne correspondent pas.')).toBeInTheDocument()
   })
 
-  it("envoie les données attendues par l'API, sans la confirmation", async () => {
+  it('permet d’afficher puis de masquer chaque mot de passe', async () => {
+    renderWithProviders(<RegisterForm onSuccess={vi.fn()} />, { preloadedState: guestState })
+    const password = screen.getByLabelText(/^Mot de passe/)
+    const confirmation = screen.getByLabelText(/Confirmer le mot de passe/)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Afficher le mot de passe' }))
+    expect(password).toHaveAttribute('type', 'text')
+    expect(confirmation).toHaveAttribute('type', 'password')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Afficher la confirmation' }))
+    expect(confirmation).toHaveAttribute('type', 'text')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Masquer le mot de passe' }))
+    expect(password).toHaveAttribute('type', 'password')
+  })
+
+  it("envoie les données des quatre étapes avec l'avatar choisi, sans la confirmation", async () => {
     globalThis.fetch = vi.fn().mockResolvedValue({
       ok: true,
       status: 201,
@@ -55,23 +90,48 @@ describe('RegisterForm', () => {
     const onSuccess = vi.fn()
     renderWithProviders(<RegisterForm onSuccess={onSuccess} />, { preloadedState: guestState })
 
-    const fill = (label, value) => userEvent.type(screen.getByLabelText(label), value)
-    await fill(/^Pseudo/, 'mathieu')
-    await fill(/Adresse e-mail/, 'test@test.fr')
-    await fill(/^Mot de passe/, 'password123')
-    await fill(/Confirmer le mot de passe/, 'password123')
+    await fillAccountStep()
+    await userEvent.click(screen.getByLabelText(/Organisateur/))
+    await next()
+
+    await screen.findByRole('heading', { name: /Votre identité/ })
     await fill(/Prénom/, 'Jean')
     await fill(/^Nom/, 'Dupont')
     await fill(/Date de naissance/, '1990-05-12')
+    await next()
+
+    await screen.findByRole('heading', { name: /Vos coordonnées/ })
     await fill(/^Adresse\*?$/, '10 rue de Paris')
     await fill(/Code postal/, '75000')
     await fill(/Ville/, 'Paris')
-    await userEvent.click(screen.getByLabelText(/Organisateur/))
+    await next()
+
+    await screen.findByRole('heading', { name: /Votre avatar/ })
+    const thirdAvatar = screen.getByRole('radio', { name: 'Avatar 3' })
+    await userEvent.click(thirdAvatar)
     await userEvent.click(screen.getByRole('button', { name: 'Créer mon compte' }))
 
     expect(onSuccess).toHaveBeenCalledWith('Compte créé')
     const body = JSON.parse(fetch.mock.calls[0][1].body)
-    expect(body).toMatchObject({ pseudo: 'mathieu', email: 'test@test.fr', user_status_id: 2, postal_code: '75000' })
+    expect(body).toMatchObject({
+      pseudo: 'mathieu',
+      email: 'test@test.fr',
+      user_status_id: 2,
+      postal_code: '75000',
+      avatar: thirdAvatar.value,
+    })
+    expect(body.avatar).toMatch(/^https:\/\/api\.dicebear\.com\//)
     expect(body).not.toHaveProperty('passwordConfirmation')
+  })
+
+  it('conserve les valeurs saisies quand on revient en arrière', async () => {
+    renderWithProviders(<RegisterForm onSuccess={vi.fn()} />, { preloadedState: guestState })
+
+    await fillAccountStep()
+    await next()
+    await screen.findByRole('heading', { name: /Votre identité/ })
+    await userEvent.click(screen.getByRole('button', { name: 'Retour' }))
+
+    expect(await screen.findByLabelText(/^Pseudo/)).toHaveValue('mathieu')
   })
 })

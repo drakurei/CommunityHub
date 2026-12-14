@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useDispatch } from 'react-redux'
-import { Eye, EyeOff } from 'lucide-react'
 import FormField from '../forms/FormField'
+import PasswordInput from '../forms/PasswordInput'
 import Button from '../common/Button'
 import Notice from '../common/Notice'
 import { loginUser } from '../../features/auth/authSlice'
@@ -10,7 +10,6 @@ import { loginUser } from '../../features/auth/authSlice'
 export default function LoginForm({ onSuccess }) {
   const dispatch = useDispatch()
   const [apiError, setApiError] = useState(null)
-  const [showPassword, setShowPassword] = useState(false)
   const {
     register,
     handleSubmit,
@@ -45,22 +44,11 @@ export default function LoginForm({ onSuccess }) {
 
       <FormField label="Mot de passe" error={errors.password} required>
         {(props) => (
-          <div className="password-input">
-            <input
-              {...props}
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
-              {...register('password', { required: 'Indiquez votre mot de passe.' })}
-            />
-            <button
-              type="button"
-              className="password-input__toggle"
-              onClick={() => setShowPassword((visible) => !visible)}
-              aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-            >
-              {showPassword ? <EyeOff size={18} strokeWidth={1.5} /> : <Eye size={18} strokeWidth={1.5} />}
-            </button>
-          </div>
+          <PasswordInput
+            {...props}
+            autoComplete="current-password"
+            {...register('password', { required: 'Indiquez votre mot de passe.' })}
+          />
         )}
       </FormField>
 
