@@ -7,7 +7,8 @@ import Notice from '../components/common/Notice'
 import PremiumCheckout from '../components/payments/PremiumCheckout'
 import PaymentHistory from '../components/payments/PaymentHistory'
 import useFetch from '../hooks/useFetch'
-import { selectIsPremium } from '../features/auth/authSlice'
+import { selectCurrentUser, selectIsPremium } from '../features/auth/authSlice'
+import { USER_STATUS } from '../utils/userRoles'
 import { PREMIUM_PRICE, getPayments } from '../services/paymentService'
 import { formatPrice } from '../utils/formatters'
 import '../styles/pages/premium.css'
@@ -15,6 +16,8 @@ import '../styles/pages/premium.css'
 // Page connectée : offre premium, paiement et historique.
 export default function PremiumPage() {
   const isPremium = useSelector(selectIsPremium)
+  const user = useSelector(selectCurrentUser)
+  const isOrganizerAlready = Number(user?.user_status_id) >= USER_STATUS.ORGANIZER
   const { data: payments, error, loading, reload } = useFetch(getPayments)
 
   return (
@@ -27,10 +30,22 @@ export default function PremiumPage() {
           <h2 id="premium-offer-title" className="premium-offer__title">
             Ce que débloque le premium
           </h2>
-          <p>Le statut premium vous permet de publier des compétences visibles de tous les membres.</p>
+          <ul className="premium-offer__list">
+            <li>Publier des compétences visibles de tous les membres, avec votre tarif journalier.</li>
+            <li>
+              Devenir organisateur : une fois premium, un administrateur peut valider votre statut d’organisateur.
+            </li>
+          </ul>
 
           {isPremium ? (
-            <Notice type="success">Vous êtes membre premium.</Notice>
+            <>
+              <Notice type="success">Vous êtes membre premium.</Notice>
+              {!isOrganizerAlready && (
+                <Notice type="info">
+                  Pour devenir organisateur, un administrateur doit maintenant valider votre statut.
+                </Notice>
+              )}
+            </>
           ) : (
             <>
               <Notice type="info">

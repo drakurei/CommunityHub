@@ -407,3 +407,12 @@
     height: 72px;
   }
 }
+
+.register-form__note {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--coral);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: var(--text-sm);
+}

@@ -9,7 +9,7 @@ import Button from '../common/Button'
 import Notice from '../common/Notice'
 import AvatarPicker from './AvatarPicker'
 import { registerUser } from '../../features/auth/authSlice'
-import { PUBLIC_STATUS_OPTIONS, USER_STATUS } from '../../utils/userRoles'
+import { USER_STATUS } from '../../utils/userRoles'
 import { rules } from '../../utils/validators'
 
 const DEFAULT_VALUES = {
@@ -25,12 +25,11 @@ const DEFAULT_VALUES = {
   postal_code: '',
   city: '',
   phone: '',
-  user_status_id: String(USER_STATUS.USER),
 }
 
 // Chaque étape liste les champs à valider avant de passer à la suivante.
 const STEPS = [
-  { title: 'Votre compte', fields: ['pseudo', 'email', 'password', 'passwordConfirmation', 'user_status_id'] },
+  { title: 'Votre compte', fields: ['pseudo', 'email', 'password', 'passwordConfirmation'] },
   { title: 'Votre identité', fields: ['firstname', 'lastname', 'birthdate'] },
   { title: 'Vos coordonnées', fields: ['address', 'postal_code', 'city', 'phone'] },
   { title: 'Votre avatar', fields: ['avatar'] },
@@ -102,7 +101,8 @@ export default function RegisterForm({ onSuccess }) {
       pseudo: values.pseudo.trim(),
       email: values.email.trim(),
       phone: values.phone.trim(),
-      user_status_id: Number(values.user_status_id),
+      // Toute inscription se fait comme membre (voir canBecomeOrganizer).
+      user_status_id: USER_STATUS.USER,
     }
 
     const result = await dispatch(registerUser(userData))
@@ -166,23 +166,10 @@ export default function RegisterForm({ onSuccess }) {
               )}
             </FormField>
 
-            <fieldset className="field field--full">
-              <legend className="field__label">
-                Je rejoins CommunityHub en tant que
-                <span className="field__required" aria-hidden="true">
-                  *
-                </span>
-              </legend>
-              <div className="choice-group">
-                {PUBLIC_STATUS_OPTIONS.map((option) => (
-                  <label key={option.value} className="choice">
-                    <input type="radio" value={String(option.value)} {...register('user_status_id')} />
-                    <span className="choice__title">{option.label}</span>
-                    <span className="choice__hint">{option.hint}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <p className="register-form__note field--full">
+              Vous vous inscrivez comme membre. Pour devenir organisateur, passez d’abord premium : un
+              administrateur valide ensuite votre statut d’organisateur.
+            </p>
           </>
         )}
 
