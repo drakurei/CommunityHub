@@ -1,0 +1,113 @@
+.premium-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.premium-layout__title,
+.premium-offer__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.premium-offer {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--hairline-strong);
+}
+
+.premium-offer__price {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+}
+
+.premium-checkout {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.payment-methods {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.payment-methods__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-soft);
+}
+
+.payment-method {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--hairline-strong);
+  cursor: pointer;
+}
+
+.payment-method:last-child {
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.payment-method input {
+  margin-top: 4px;
+  accent-color: var(--primary);
+}
+
+.payment-method__label,
+.payment-method__hint {
+  display: block;
+}
+
+.payment-method__label {
+  font-weight: 500;
+}
+
+.payment-method__hint {
+  color: var(--text-soft);
+  font-size: var(--text-sm);
+}
+
+.payment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.payment-item {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.4fr 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  font-size: var(--text-sm);
+}
+
+.payment-item__date,
+.payment-item__amount,
+.payment-item__status {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 767px) {
+  .premium-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .payment-item {
+    grid-template-columns: 1fr 1fr;
+  }
+}
