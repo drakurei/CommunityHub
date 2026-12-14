@@ -1,5 +1,6 @@
 import HomeSection from './HomeSection'
 import RevealHeading from './RevealHeading'
+import { publicAsset } from '../../utils/assets'
 
 const STEPS = [
   {
@@ -24,7 +25,7 @@ export default function StepsSection() {
 
       <div className="steps-head">
         <img
-          src="/images/transmission-poterie.webp"
+          src={publicAsset('/images/transmission-poterie.webp')}
           alt="Un grand-père apprend à un enfant à tourner un pot en argile"
           loading="lazy"
         />

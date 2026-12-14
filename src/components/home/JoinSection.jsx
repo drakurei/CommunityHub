@@ -1,6 +1,7 @@
 import Button from '../common/Button'
 import HomeSection from './HomeSection'
 import RevealHeading from './RevealHeading'
+import { publicAsset } from '../../utils/assets'
 
 // Invitation finale : titre centré, puis un cadre clair avec photo et actions.
 export default function JoinSection() {
@@ -15,7 +16,7 @@ export default function JoinSection() {
 
       <div className="join-frame">
         <img
-          src="/images/discussion-atelier.webp"
+          src={publicAsset('/images/discussion-atelier.webp')}
           alt="Des participants échangent autour d'une table pendant un atelier"
           loading="lazy"
         />

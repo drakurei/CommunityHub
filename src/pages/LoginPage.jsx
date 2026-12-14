@@ -7,6 +7,7 @@ import { selectIsAuthenticated } from '../features/auth/authSlice'
 import { notify } from '../features/notifications/notificationsSlice'
 import { getDisplayName } from '../utils/userRoles'
 import '../styles/pages/auth.css'
+import { publicAsset } from '../utils/assets'
 
 const ASIDE_ITEMS = [
   'Retrouvez les événements auxquels vous êtes inscrit',
@@ -38,7 +39,7 @@ export default function LoginPage() {
       intro="Utilisez votre pseudo ou l’adresse e-mail de votre compte."
       asideTitle="Content de vous revoir"
       asideItems={ASIDE_ITEMS}
-      image="/images/atelier-peinture.webp"
+      image={publicAsset('/images/atelier-peinture.webp')}
     >
       {sessionExpired && (
         <div className="mb-4">
