@@ -2,7 +2,9 @@
 .home-hero {
   position: relative;
   overflow: hidden;
-  padding: var(--space-20) 0 var(--space-24);
+  /* Le hero remonte sous l'en-tête flottant pour que le bordeaux l'entoure */
+  margin-top: calc(-1 * var(--header-height));
+  padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-24);
   background: var(--primary);
   color: var(--bg);
 }
@@ -413,7 +415,7 @@
 
 @media (max-width: 991px) {
   .home-hero {
-    padding: var(--space-12) 0 var(--space-16);
+    padding: calc(var(--header-height) + var(--space-10)) 0 var(--space-16);
   }
 
   .home-hero__grid,
