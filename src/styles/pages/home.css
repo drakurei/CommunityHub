@@ -4,9 +4,19 @@
   overflow: hidden;
   /* Le hero remonte sous l'en-tête flottant pour que le bordeaux l'entoure */
   margin-top: calc(-1 * var(--header-height));
-  padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-24);
+  padding: calc(var(--header-height) + var(--space-12)) 0 var(--space-16);
   background: var(--primary);
   color: var(--bg);
+  /* Le hero occupe toujours tout l'écran, quelle que soit sa hauteur
+     (svh tient compte des barres du navigateur sur mobile) */
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.home-hero > .page-container {
+  width: 100%;
 }
 
 /* Un grand cercle corail en fond, repris du logo */
@@ -88,7 +98,6 @@
 /* Collage photo */
 .hero-collage {
   position: relative;
-  min-height: 540px;
 }
 
 .hero-collage img {
@@ -99,7 +108,8 @@
 
 .hero-collage__main {
   width: 78%;
-  height: 520px;
+  /* La photo suit la hauteur d'écran, dans des limites raisonnables */
+  height: clamp(360px, 62vh, 600px);
   margin-left: auto;
   box-shadow: var(--shadow-lg);
 }
@@ -413,8 +423,25 @@
   object-fit: cover;
 }
 
+/* Écrans d'ordinateur peu hauts (portables) : on resserre pour tenir dans l'écran */
+@media (min-width: 992px) and (max-height: 820px) {
+  .home-hero {
+    padding-top: calc(var(--header-height) + var(--space-6));
+    padding-bottom: var(--space-10);
+  }
+
+  .home-hero__title {
+    font-size: clamp(2.75rem, 1rem + 4vw, 4.25rem);
+  }
+
+  .home-hero__actions {
+    margin-top: var(--space-8);
+  }
+}
+
 @media (max-width: 991px) {
   .home-hero {
+    align-items: flex-start;
     padding: calc(var(--header-height) + var(--space-10)) 0 var(--space-16);
   }
 
