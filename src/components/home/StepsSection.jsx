@@ -36,11 +36,11 @@ export default function StepsSection() {
       <ol className="steps-rows">
         {STEPS.map((step, index) => (
           <li key={step.title} className="steps-row">
-            <span className="steps-row__number">{String(index + 1).padStart(2, '0')}</span>
-            <div className="steps-row__body">
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+            <div className="steps-row__head">
+              <span className="steps-row__number">{String(index + 1).padStart(2, '0')}</span>
+              <h3 className="steps-row__title">{step.title}</h3>
             </div>
+            <p className="steps-row__text">{step.text}</p>
           </li>
         ))}
       </ol>

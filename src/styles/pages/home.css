@@ -280,25 +280,39 @@
   list-style: none;
 }
 
+.steps-rows {
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+/* Numéro et titre à gauche, texte à droite : la ligne est remplie */
 .steps-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--space-8);
   padding: var(--space-8) 0;
   border-top: 1px solid var(--hairline-strong);
 }
 
+.steps-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+
 .steps-row__number {
-  color: var(--text-soft);
+  flex-shrink: 0;
+  width: 28px;
+  color: var(--coral);
   font-family: var(--font-mono);
+  font-size: var(--text-sm);
 }
 
-.steps-row__body h3 {
-  margin-bottom: var(--space-3);
-  font-size: var(--text-xl);
+.steps-row__title {
+  font-size: 1.375rem;
 }
 
-.steps-row__body p {
+.steps-row__text {
   max-width: 52ch;
   color: var(--text-soft);
 }
@@ -419,8 +433,12 @@
   }
 
   .steps-row {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: var(--space-4);
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .steps-row__text {
+    padding-left: calc(28px + var(--space-6));
   }
 }
 
