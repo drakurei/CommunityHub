@@ -1,0 +1,22 @@
+.profile-page {
+  padding-block: var(--space-8);
+}
+
+.profile-page .page-header {
+  margin-bottom: var(--space-6);
+}
+
+.profile-status {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--hairline-strong);
+}
+
+.profile-status__value {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 640px) {
+  .profile-page .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
