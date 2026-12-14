@@ -3,11 +3,12 @@ import Button from '../common/Button'
 import EventCard from '../events/EventCard'
 import HomeSection from './HomeSection'
 import RevealHeading from './RevealHeading'
+import { publicAsset } from '../../utils/assets'
 
 function AgendaEmpty({ error }) {
   return (
     <div className="agenda-empty">
-      <img src="/images/soiree-jeux.webp" alt="Des amis jouent au backgammon autour d'une table" loading="lazy" />
+      <img src={publicAsset('/images/soiree-jeux.webp')} alt="Des amis jouent au backgammon autour d'une table" loading="lazy" />
       <div className="agenda-empty__text">
         <h3>{error ? 'Programme momentanément indisponible' : 'Le prochain rendez-vous reste à inventer'}</h3>
         <p>

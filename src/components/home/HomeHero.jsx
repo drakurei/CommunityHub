@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import Button from '../common/Button'
 import DateStub from '../events/DateStub'
+import { publicAsset } from '../../utils/assets'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -51,7 +52,7 @@ export default function HomeHero({ isAuthenticated, nextEvent }) {
 
           <div className="hero-frame__media">
             <img
-              src="/images/atelier-vegetal.webp"
+              src={publicAsset('/images/atelier-vegetal.webp')}
               alt="Un groupe de personnes compose des bouquets de verdure autour d'une grande table"
               width="1600"
               height="900"
