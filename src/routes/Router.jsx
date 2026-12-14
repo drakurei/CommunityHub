@@ -1,0 +1,17 @@
+import { Route, Routes } from 'react-router-dom'
+import AppLayout from '../components/layout/AppLayout'
+import HomePage from '../pages/HomePage'
+import NotFoundPage from '../pages/NotFoundPage'
+
+export default function Router() {
+  return (
+    <Routes>
+      <Route element={<AppLayout />}>
+        {/* Pages publiques */}
+        <Route index element={<HomePage />} />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}

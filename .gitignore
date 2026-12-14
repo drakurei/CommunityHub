@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables d environnement (contiennent la cle de projet)
+.env
+.env.local
+coverage
