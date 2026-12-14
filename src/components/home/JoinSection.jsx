@@ -1,33 +1,36 @@
 import Button from '../common/Button'
-import HomePanel from './HomePanel'
+import HomeSection from './HomeSection'
+import RevealHeading from './RevealHeading'
 
-const FACES = [
-  { src: '/images/discussion-atelier.webp', position: '30% 40%' },
-  { src: '/images/atelier-peinture.webp', position: '45% 30%' },
-  { src: '/images/transmission-poterie.webp', position: '30% 30%' },
-]
-
-// Invitation finale : un message centré, des photos rondes en éventail.
+// Invitation finale : titre centré, puis un cadre clair avec photo et actions.
 export default function JoinSection() {
   return (
-    <HomePanel tone="rose" labelledBy="join-title">
-      <div className="join">
-        <div className="join__faces" aria-hidden="true">
-          {FACES.map((face) => (
-            <img key={face.src} src={face.src} alt="" loading="lazy" style={{ objectPosition: face.position }} />
-          ))}
-        </div>
-        <h2 id="join-title" className="join__title">
+    <HomeSection tone="rose" labelledBy="join-title">
+      <header className="section-intro">
+        <RevealHeading id="join-title" className="section-intro__title">
           Votre place est déjà prête
-        </h2>
-        <p className="join__text">Créez votre compte en quelques minutes, comme membre ou comme organisateur.</p>
-        <div className="join__actions">
-          <Button to="/register">Créer mon compte</Button>
-          <Button to="/login" variant="secondary">
-            J’ai déjà un compte
-          </Button>
+        </RevealHeading>
+        <p className="section-intro__lead section-intro__lead--mono">Inscription gratuite, en quelques minutes</p>
+      </header>
+
+      <div className="join-frame">
+        <img
+          src="/images/discussion-atelier.webp"
+          alt="Des participants échangent autour d'une table pendant un atelier"
+          loading="lazy"
+        />
+        <div className="join-frame__body">
+          <p>Créez votre compte comme membre pour participer, ou comme organisateur pour proposer vos événements.</p>
+          <div className="join-frame__actions">
+            <Button to="/register" block>
+              Créer mon compte
+            </Button>
+            <Button to="/login" variant="secondary" block>
+              J’ai déjà un compte
+            </Button>
+          </div>
         </div>
       </div>
-    </HomePanel>
+    </HomeSection>
   )
 }
