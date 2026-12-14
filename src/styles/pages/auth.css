@@ -45,9 +45,10 @@
   color: var(--bg);
   font-family: var(--font-display);
   font-size: var(--text-xl);
+  font-stretch: 125%;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
 .auth-aside__list {
@@ -80,8 +81,6 @@
 
 .auth-panel__title {
   font-size: var(--text-2xl);
-  font-weight: 700;
-  letter-spacing: -0.03em;
 }
 
 .auth-panel__intro {

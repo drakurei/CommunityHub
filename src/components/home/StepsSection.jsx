@@ -1,61 +1,49 @@
-import { CalendarHeart, Lightbulb, MessagesSquare } from 'lucide-react'
-import HomePanel from './HomePanel'
+import HomeSection from './HomeSection'
+import RevealHeading from './RevealHeading'
 
 const STEPS = [
   {
-    icon: CalendarHeart,
     title: 'Se retrouver',
     text: 'Les organisateurs proposent ateliers, soirées jeux et sorties, sur place ou en ligne, gratuits ou payants. Il suffit de s’inscrire.',
   },
   {
-    icon: Lightbulb,
     title: 'Partager ce que l’on sait',
-    text: 'Les membres premium publient leurs compétences avec un tarif journalier. Chacun peut consulter leur profil.',
+    text: 'Les membres premium publient leurs compétences avec un tarif journalier. Chacun peut consulter leur profil et les contacter.',
   },
   {
-    icon: MessagesSquare,
     title: 'Garder le lien',
     text: 'Ajoutez des membres à vos contacts. Une fois la demande acceptée, vous échangez par message privé.',
   },
 ]
 
-// Fonctionnement : un parcours en trois étapes sur fond sombre, à côté d'une photo.
+// Fonctionnement : photo et grand titre, puis une liste numérotée en lignes.
 export default function StepsSection() {
   return (
-    <HomePanel tone="dark" labelledBy="steps-title">
-      <div className="steps">
-        <div>
-          <p className="panel-eyebrow">Comment ça marche</p>
-          <h2 id="steps-title" className="panel-title">
-            Trois façons de faire vivre la communauté
-          </h2>
-          <ol className="steps__list">
-            {STEPS.map(({ icon: Icon, title, text }, index) => (
-              <li key={title} className="step">
-                <span className="step__marker" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="step__title">
-                    <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                    {title}
-                  </h3>
-                  <p className="step__text">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+    <HomeSection tone="pale" labelledBy="steps-title">
+      <p className="section-intro__eyebrow section-intro__eyebrow--center">Comment ça marche</p>
 
-        <figure className="steps__figure">
-          <img
-            src="/images/transmission-poterie.webp"
-            alt="Un grand-père apprend à un enfant à tourner un pot en argile"
-            loading="lazy"
-          />
-          <figcaption>Transmettre un savoir-faire, d’une génération à l’autre</figcaption>
-        </figure>
+      <div className="steps-head">
+        <img
+          src="/images/transmission-poterie.webp"
+          alt="Un grand-père apprend à un enfant à tourner un pot en argile"
+          loading="lazy"
+        />
+        <RevealHeading id="steps-title" className="steps-head__title">
+          Pourquoi rejoindre CommunityHub ?
+        </RevealHeading>
       </div>
-    </HomePanel>
+
+      <ol className="steps-rows">
+        {STEPS.map((step, index) => (
+          <li key={step.title} className="steps-row">
+            <span className="steps-row__number">{String(index + 1).padStart(2, '0')}</span>
+            <div className="steps-row__body">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </HomeSection>
   )
 }
