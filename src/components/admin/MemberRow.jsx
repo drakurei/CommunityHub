@@ -3,7 +3,7 @@ import Button from '../common/Button'
 import Notice from '../common/Notice'
 import { updateUserStatus } from '../../services/userService'
 import { toSerializableError } from '../../utils/apiErrors'
-import { getDisplayName, getStatusLabel, USER_STATUS } from '../../utils/userRoles'
+import { canBecomeOrganizer, getDisplayName, getStatusLabel, isPremium, USER_STATUS } from '../../utils/userRoles'
 
 const STATUS_OPTIONS = Object.values(USER_STATUS)
 
@@ -14,6 +14,8 @@ export default function MemberRow({ member, isSelf, onChanged }) {
   const [apiError, setApiError] = useState(null)
 
   const currentStatusId = Number(member.user_status_id)
+  // Organisateur : réservé aux membres premium (sauf s'il l'est déjà).
+  const organizerLocked = !canBecomeOrganizer(member) && currentStatusId !== USER_STATUS.ORGANIZER
   const hasChanged = statusId !== currentStatusId
   const name = getDisplayName({ firstname: member.firstname, lastname: member.lastname })
   const selectId = `status-${member.id}`
@@ -49,6 +51,7 @@ export default function MemberRow({ member, isSelf, onChanged }) {
       </div>
       <div className="member-row__status">
         {getStatusLabel(currentStatusId)}
+        {isPremium(member) && <span className="member-row__premium">Premium</span>}
       </div>
       <div className="member-row__action">
         <label className="visually-hidden" htmlFor={selectId}>
@@ -62,8 +65,9 @@ export default function MemberRow({ member, isSelf, onChanged }) {
           disabled={isSelf || saving}
         >
           {STATUS_OPTIONS.map((id) => (
-            <option key={id} value={id}>
+            <option key={id} value={id} disabled={id === USER_STATUS.ORGANIZER && organizerLocked}>
               {getStatusLabel(id)}
+              {id === USER_STATUS.ORGANIZER && organizerLocked ? ' (premium requis)' : ''}
             </option>
           ))}
         </select>
