@@ -11,8 +11,9 @@
      (svh tient compte des barres du navigateur sur mobile) */
   display: flex;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh + var(--panel-overlap));
+  min-height: calc(100svh + var(--panel-overlap));
+  padding-bottom: calc(var(--space-16) + var(--panel-overlap));
 }
 
 .home-hero > .page-container {
@@ -184,157 +185,241 @@
   white-space: nowrap;
 }
 
-/* ---------- Sections ---------- */
-.home-section {
-  padding: var(--space-20) 0;
+/* ---------- Panneaux de section ----------
+   Chaque section est un panneau arrondi, d'une teinte différente,
+   qui recouvre le bas du panneau précédent. */
+.home {
+  --panel-overlap: 48px;
 }
 
-.home-section--tight {
-  padding-top: 0;
+.home-panel {
+  position: relative;
+  margin-top: calc(-1 * var(--panel-overlap));
+  padding: calc(var(--space-24) + var(--space-4)) 0 calc(var(--space-24) + var(--panel-overlap));
+  border-radius: var(--panel-overlap) var(--panel-overlap) 0 0;
+  box-shadow: 0 -12px 32px rgba(92, 21, 19, 0.06);
 }
 
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-8);
+/* Le dernier panneau rejoint le pied de page sans arrondi qui dépasse */
+.home-panel:last-child {
+  padding-bottom: var(--space-24);
 }
 
-.section-head__eyebrow {
-  margin-bottom: var(--space-2);
+.home-panel--cream {
+  background: var(--paper);
+}
+
+.home-panel--dark {
+  background: var(--dark);
+  color: var(--rose-light);
+}
+
+.home-panel--blush {
+  background: var(--rose-light);
+}
+
+.home-panel--rose {
+  background: var(--rose);
+  color: var(--dark);
+}
+
+.home-panel--with-overflow {
+  z-index: 1;
+}
+
+.panel-eyebrow {
+  margin-bottom: var(--space-3);
   color: var(--coral);
   font-size: var(--text-sm);
   font-weight: 700;
 }
 
-/* État vide de l'agenda, illustré */
-.events-empty {
+.panel-title {
+  max-width: 16ch;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.panel-lead {
+  max-width: 36ch;
+  margin: var(--space-4) 0 var(--space-8);
+  color: var(--text-soft);
+}
+
+/* ---------- Agenda : intro fixe à gauche, cartes à droite ---------- */
+.agenda {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: var(--space-16);
+}
+
+.agenda__intro {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-8));
+}
+
+.agenda__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.agenda__skeleton {
+  height: 380px;
   border-radius: var(--radius-xl);
-  background: var(--dark);
-  color: var(--rose-light);
 }
 
-.events-empty img {
+/* Agenda vide : photo pleine largeur et carte posée dessus */
+.agenda-empty {
+  position: relative;
+}
+
+.agenda-empty img {
   width: 100%;
-  height: 100%;
-  min-height: 280px;
+  height: 440px;
   object-fit: cover;
+  border-radius: var(--radius-xl);
 }
 
-.events-empty__text {
+.agenda-empty__card {
+  position: absolute;
+  left: var(--space-6);
+  bottom: var(--space-6);
   display: grid;
-  align-content: center;
   justify-items: start;
   gap: var(--space-3);
-  padding: var(--space-10);
-}
-
-.events-empty__title {
-  color: var(--bg);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.events-empty .button {
-  margin-top: var(--space-3);
-}
-
-/* ---------- Mosaïque ---------- */
-.bento {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  grid-template-rows: auto auto;
-  gap: var(--space-4);
-}
-
-.bento__tile {
-  display: grid;
-  align-content: end;
-  gap: var(--space-3);
-  min-height: 240px;
+  max-width: 400px;
   padding: var(--space-8);
-  border-radius: var(--radius-xl);
-}
-
-.bento__tile h3 {
-  color: inherit;
-  font-size: var(--text-xl);
-}
-
-.bento__tile p {
-  max-width: 40ch;
-}
-
-.bento__tile--photo {
-  position: relative;
-  grid-row: span 2;
-  min-height: 520px;
-  overflow: hidden;
-  padding: 0;
-  color: var(--bg);
-}
-
-.bento__tile--photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.bento__overlay {
-  position: relative;
-  display: grid;
-  gap: var(--space-3);
-  margin: var(--space-4);
-  padding: var(--space-6);
   border-radius: var(--radius-lg);
-  background: rgba(92, 21, 19, 0.88);
-  backdrop-filter: blur(6px);
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-soft);
 }
 
-.bento__tile--coral {
-  background: var(--coral);
-  color: #fff;
-}
-
-/* Blanc sur corail : texte agrandi et graissé pour rester lisible (contraste « grand texte ») */
-.bento__tile--coral p {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.bento__tile--rose {
-  background: var(--rose-light);
+.agenda-empty__title {
   color: var(--dark);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.bento__tile--rose svg {
-  color: var(--primary);
-}
-
-/* ---------- Compétences ---------- */
-.home-skills {
+/* ---------- Fonctionnement : parcours numéroté sur fond sombre ---------- */
+.steps {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
   gap: var(--space-16);
 }
 
-.home-skills__photo {
+.home-panel--dark .panel-eyebrow {
+  color: var(--rose);
+}
+
+.home-panel--dark .panel-title {
+  color: var(--bg);
+}
+
+.steps__list {
+  margin: var(--space-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-bottom: var(--space-8);
+}
+
+/* Trait vertical qui relie les étapes */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 56px;
+  bottom: 0;
+  left: 27px;
+  width: 2px;
+  background: rgba(241, 211, 210, 0.2);
+}
+
+.step__marker {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--coral);
+  border-radius: 50%;
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.step__title svg {
+  color: var(--rose);
+}
+
+.step__text {
+  max-width: 46ch;
+  color: var(--rose-light);
+}
+
+.steps__figure {
+  margin: 0;
+}
+
+.steps__figure img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  border-radius: 200px 200px var(--radius-xl) var(--radius-xl);
+}
+
+.steps__figure figcaption {
+  margin-top: var(--space-3);
+  color: var(--rose);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Compétences : carte blanche et photo qui déborde ---------- */
+.skills-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: start;
+  gap: var(--space-12);
+}
+
+.skills-showcase__card {
+  padding: var(--space-12);
   border-radius: var(--radius-xl);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+.skills-showcase__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-top: calc(-1 * (var(--space-24) + var(--space-20)));
+  object-fit: cover;
+  border: 8px solid var(--paper);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(3deg);
 }
 
 .skill-list {
@@ -395,47 +480,52 @@
   font-weight: 500;
 }
 
-/* ---------- Invitation ---------- */
-.join-band {
+/* ---------- Invitation : message centré, visages en éventail ---------- */
+.join {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--primary);
-  color: var(--rose-light);
+  justify-items: center;
+  text-align: center;
 }
 
-.join-band__text {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: var(--space-4);
-  padding: var(--space-12);
+.join__faces {
+  display: flex;
+  margin-bottom: var(--space-8);
 }
 
-.join-band__text svg {
-  color: var(--coral);
+.join__faces img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border: 4px solid var(--rose);
+  border-radius: 50%;
 }
 
-.join-band__text h2 {
-  color: var(--bg);
-  font-size: var(--text-2xl);
+.join__faces img + img {
+  margin-left: -20px;
+}
+
+.join__title {
+  max-width: 14ch;
+  color: var(--dark);
+  font-size: var(--text-hero);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
-.join-band__actions {
+.join__text {
+  max-width: 40ch;
+  margin-top: var(--space-5);
+  color: var(--dark);
+  font-size: var(--text-md);
+}
+
+.join__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
-  margin-top: var(--space-3);
-}
-
-.join-band img {
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  object-fit: cover;
+  margin-top: var(--space-10);
 }
 
 /* Écrans d'ordinateur peu hauts (portables) : on resserre pour tenir dans l'écran */
@@ -457,22 +547,18 @@
 @media (max-width: 991px) {
   .home-hero {
     align-items: flex-start;
-    padding: calc(var(--header-height) + var(--space-10)) 0 var(--space-16);
+    padding-top: calc(var(--header-height) + var(--space-10));
   }
 
   .home-hero__grid,
-  .home-skills,
-  .join-band,
-  .events-empty {
+  .agenda,
+  .steps,
+  .skills-showcase {
     grid-template-columns: 1fr;
   }
 
   .home-hero__grid {
     gap: var(--space-12);
-  }
-
-  .hero-collage {
-    min-height: 0;
   }
 
   .hero-collage__main {
@@ -484,31 +570,35 @@
     width: 52%;
   }
 
-  .bento {
-    grid-template-columns: 1fr;
-  }
-
-  .bento__tile--photo {
-    grid-row: auto;
-    min-height: 440px;
-  }
-
-  .home-skills {
+  .agenda {
     gap: var(--space-8);
   }
 
-  .home-skills__photo {
-    aspect-ratio: 16 / 9;
+  .agenda__intro {
+    position: static;
+  }
+
+  .steps__figure img {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-xl);
+  }
+
+  .skills-showcase__photo {
+    display: none;
   }
 }
 
 @media (max-width: 575px) {
-  .home-section {
-    padding: var(--space-16) 0;
+  .home {
+    --panel-overlap: 28px;
   }
 
-  .home-section--tight {
-    padding-top: 0;
+  .home-panel {
+    padding: var(--space-16) 0 calc(var(--space-16) + var(--panel-overlap));
+  }
+
+  .home-panel:last-child {
+    padding-bottom: var(--space-16);
   }
 
   .hero-collage__main {
@@ -520,11 +610,6 @@
     display: none;
   }
 
-  .events-empty img {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-  }
-
   .hero-ticket {
     position: relative;
     top: auto;
@@ -533,13 +618,28 @@
     margin: -48px var(--space-4) 0;
   }
 
-  .home-hero__actions .button {
+  .home-hero__actions .button,
+  .join__actions .button {
     flex: 1 1 100%;
   }
 
-  .bento__tile,
-  .join-band__text,
-  .events-empty__text {
+  .agenda__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agenda-empty__card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: -64px var(--space-4) 0;
+    padding: var(--space-6);
+  }
+
+  .agenda-empty img {
+    height: 280px;
+  }
+
+  .skills-showcase__card {
     padding: var(--space-6);
   }
 
@@ -551,5 +651,10 @@
   .skill-item__price {
     justify-items: start;
     width: fit-content;
+  }
+
+  .join__faces img {
+    width: 64px;
+    height: 64px;
   }
 }
