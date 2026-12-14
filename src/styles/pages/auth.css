@@ -1,68 +1,87 @@
 .auth-page {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-12);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--space-10);
   align-items: start;
-  padding-top: var(--space-12);
+  padding-top: var(--space-10);
   padding-bottom: var(--space-20);
 }
 
+/* Panneau photo avec le texte posé sur un dégradé sombre du bas */
 .auth-aside {
   position: sticky;
-  top: calc(var(--header-height) + var(--space-8));
-  padding: var(--space-8);
+  top: calc(var(--header-height) + var(--space-6));
+  min-height: 560px;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
   border-radius: var(--radius-xl);
-  background: var(--surface);
+  background: var(--dark);
 }
 
-.auth-aside .brand__mark {
-  width: 40px;
-  height: 40px;
+.auth-aside__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-aside::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(92, 21, 19, 0.95) 0%, rgba(92, 21, 19, 0.6) 38%, rgba(92, 21, 19, 0) 65%);
+}
+
+.auth-aside__content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-8);
+  color: var(--rose-light);
 }
 
 .auth-aside__title {
-  margin-top: var(--space-6);
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 450;
-  line-height: 1.15;
-  font-variation-settings: 'opsz' 96, 'SOFT' 100;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .auth-aside__list {
   display: grid;
-  gap: var(--space-3);
-  margin: var(--space-6) 0 0;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
   padding: 0;
   list-style: none;
-  color: var(--text-soft);
 }
 
 .auth-aside__list li {
-  position: relative;
-  padding-left: var(--space-6);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
 }
 
-.auth-aside__list li::before {
-  content: '';
-  position: absolute;
-  top: 0.65em;
-  left: 0;
-  width: 12px;
-  border-top: 2px solid var(--coral);
+.auth-aside__list svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--coral);
 }
 
 .auth-panel {
-  max-width: 640px;
+  max-width: 680px;
   padding: var(--space-10);
-  border: 1px solid var(--hairline);
   border-radius: var(--radius-xl);
   background: var(--paper);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--hairline), var(--shadow-md);
 }
 
 .auth-panel__title {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .auth-panel__intro {
@@ -77,6 +96,10 @@
   color: var(--text-soft);
   font-size: var(--text-sm);
   text-align: center;
+}
+
+.auth-panel__switch a {
+  font-weight: 600;
 }
 
 .password-input {
@@ -116,8 +139,8 @@
 .register-success__icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: var(--success-surface);
   color: var(--success);
@@ -139,18 +162,17 @@
   }
 
   .auth-aside {
-    position: static;
-    padding: var(--space-5) var(--space-6);
+    position: relative;
+    top: auto;
+    min-height: 220px;
   }
 
-  .auth-aside__list,
-  .auth-aside .brand__mark {
+  .auth-aside__list {
     display: none;
   }
 
-  .auth-aside__title {
-    margin-top: 0;
-    font-size: var(--text-lg);
+  .auth-aside__content {
+    padding: var(--space-6);
   }
 
   .auth-panel {
@@ -159,6 +181,14 @@
 }
 
 @media (max-width: 575px) {
+  .auth-aside {
+    min-height: 168px;
+  }
+
+  .auth-aside__title {
+    font-size: var(--text-lg);
+  }
+
   .auth-panel {
     padding: var(--space-6) var(--space-5);
   }

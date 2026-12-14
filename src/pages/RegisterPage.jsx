@@ -42,6 +42,7 @@ export default function RegisterPage() {
       intro="Quelques informations pour que les autres membres sachent qui vous êtes."
       asideTitle="Rejoindre la communauté"
       asideItems={ASIDE_ITEMS}
+      image="/images/discussion-atelier.webp"
     >
       {successMessage !== null ? (
         <RegistrationSuccess message={successMessage} />

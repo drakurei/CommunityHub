@@ -20,10 +20,9 @@ h4 {
   margin: 0;
   color: var(--dark);
   font-family: var(--font-display);
-  font-weight: 500;
-  font-variation-settings: 'opsz' 72, 'SOFT' 50;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 h1 {
@@ -36,7 +35,7 @@ h2 {
 
 h3 {
   font-size: var(--text-lg);
-  font-variation-settings: 'opsz' 24, 'SOFT' 50;
+  letter-spacing: -0.01em;
 }
 
 h4 {

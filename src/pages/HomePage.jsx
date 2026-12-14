@@ -1,9 +1,9 @@
 import { useSelector } from 'react-redux'
-import { motion } from 'motion/react'
-import { ArrowRight, Lightbulb } from 'lucide-react'
+import { ArrowRight, CalendarHeart, HeartHandshake, Lightbulb, MessagesSquare } from 'lucide-react'
 import Button from '../components/common/Button'
 import EmptyState from '../components/common/EmptyState'
-import ProgramBoard from '../components/home/ProgramBoard'
+import HomeHero from '../components/home/HomeHero'
+import EventCard from '../components/events/EventCard'
 import SkillListItem from '../components/skills/SkillListItem'
 import useFetch from '../hooks/useFetch'
 import { getEvents } from '../services/eventService'
@@ -14,129 +14,164 @@ import '../styles/pages/home.css'
 const loadUpcomingEvents = () => getEvents({ date_filter: 'upcoming' })
 const loadSkills = () => getSkills()
 
-const PILLARS = [
-  {
-    title: 'Se retrouver',
-    text: 'Ateliers, soirées jeux, sorties : les organisateurs proposent des événements sur place ou en ligne, gratuits ou payants.',
-  },
-  {
-    title: 'Partager ce que l’on sait',
-    text: 'Les membres premium publient leurs compétences avec un tarif journalier. Chacun peut consulter leur profil et les contacter.',
-  },
-  {
-    title: 'Garder le lien',
-    text: 'Ajoutez des membres à vos contacts. Une fois la demande acceptée, vous pouvez échanger par message privé.',
-  },
-]
+function UpcomingEvents({ events, loading, error }) {
+  if (loading) {
+    return (
+      <div className="event-grid" aria-hidden="true">
+        {[0, 1, 2].map((index) => (
+          <div key={index} className="skeleton" style={{ height: 320, borderRadius: 'var(--radius-lg)' }} />
+        ))}
+      </div>
+    )
+  }
+
+  if (events.length === 0) {
+    return (
+      <div className="events-empty">
+        <img src="/images/soiree-jeux.webp" alt="" loading="lazy" />
+        <div className="events-empty__text">
+          <p className="events-empty__title">
+            {error ? 'Le programme est momentanément indisponible' : 'Le prochain rendez-vous reste à inventer'}
+          </p>
+          <p>
+            {error
+              ? 'Les événements n’ont pas pu être chargés. Réessayez dans quelques instants.'
+              : 'Aucun événement à venir pour le moment. Les organisateurs publient leurs propositions ici.'}
+          </p>
+          <Button to="/events/create" variant="light" size="sm">
+            Proposer un événement
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="event-grid">
+      {events.map((event) => (
+        <EventCard key={event.id} event={event} />
+      ))}
+    </div>
+  )
+}
 
 export default function HomePage() {
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const events = useFetch(loadUpcomingEvents)
   const skills = useFetch(loadSkills)
 
-  const nextEvents = (events.data ?? []).slice(0, 3)
-  const latestSkills = (skills.data ?? []).slice(0, 4)
+  const upcomingEvents = events.data ?? []
+  const latestSkills = (skills.data ?? []).slice(0, 3)
 
   return (
     <>
-      <section className="home-hero">
-        <div className="page-container home-hero__grid">
-          <motion.div
-            className="home-hero__text"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="home-hero__eyebrow">Réseau d’entraide entre membres</p>
-            <h1 className="home-hero__title">
-              Rencontrer du monde, <em>apprendre</em> les uns des autres
-            </h1>
-            <p className="home-hero__lead">
-              CommunityHub réunit des personnes qui organisent des événements, proposent leurs savoir-faire et
-              restent en contact entre deux rencontres.
-            </p>
-            <div className="home-hero__actions">
-              {isAuthenticated ? (
-                <Button to="/dashboard">Mon tableau de bord</Button>
-              ) : (
-                <Button to="/register">Rejoindre la communauté</Button>
-              )}
-              <Button to="/events" variant="ghost">
-                Voir les événements
-                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-              </Button>
-            </div>
-          </motion.div>
+      <HomeHero isAuthenticated={isAuthenticated} nextEvent={upcomingEvents[0]} />
 
-          <ProgramBoard events={nextEvents} loading={events.loading} error={events.error} />
-        </div>
-      </section>
-
-      <section className="home-pillars" aria-labelledby="pillars-title">
-        <div className="page-container home-pillars__grid">
-          <div>
-            <h2 id="pillars-title">Une communauté qui fonctionne à l’échange</h2>
-            <p className="home-pillars__intro">
-              Pas de vitrine, pas d’algorithme : des membres, leurs propositions et des façons simples de se
-              joindre.
-            </p>
-          </div>
-          <ol className="home-pillars__list">
-            {PILLARS.map((pillar, index) => (
-              <li key={pillar.title} className="pillar">
-                <span className="pillar__number">{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="pillar__title">{pillar.title}</h3>
-                  <p className="pillar__text">{pillar.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="home-skills" aria-labelledby="skills-title">
+      <section className="home-section" aria-labelledby="events-title">
         <div className="page-container">
           <div className="section-head">
-            <h2 id="skills-title">Ce que les membres savent faire</h2>
-            <Button to="/skills" variant="ghost">
-              Toutes les compétences
-              <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <p className="section-head__eyebrow">Agenda</p>
+              <h2 id="events-title">Les prochains rendez-vous</h2>
+            </div>
+            <Button to="/events" variant="secondary" size="sm">
+              Tout l’agenda
+              <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </Button>
           </div>
+          <UpcomingEvents events={upcomingEvents.slice(0, 3)} loading={events.loading} error={events.error} />
+        </div>
+      </section>
 
-          {skills.loading && <div className="skeleton" style={{ height: 160 }} aria-hidden="true" />}
+      <section className="home-section home-section--tight" aria-labelledby="why-title">
+        <div className="page-container">
+          <h2 id="why-title" className="visually-hidden">
+            Ce que propose CommunityHub
+          </h2>
+          <div className="bento">
+            <article className="bento__tile bento__tile--photo">
+              <img src="/images/transmission-poterie.webp" alt="" loading="lazy" />
+              <div className="bento__overlay">
+                <Lightbulb size={24} strokeWidth={1.75} aria-hidden="true" />
+                <h3>Partager ce que l’on sait</h3>
+                <p>
+                  Les membres premium publient leurs compétences avec un tarif journalier. Chacun peut consulter
+                  leur profil et les contacter.
+                </p>
+              </div>
+            </article>
+            <article className="bento__tile bento__tile--coral">
+              <CalendarHeart size={28} strokeWidth={1.75} aria-hidden="true" />
+              <h3>Se retrouver</h3>
+              <p>Ateliers, soirées jeux, sorties : sur place ou en ligne, gratuits ou payants.</p>
+            </article>
+            <article className="bento__tile bento__tile--rose">
+              <MessagesSquare size={28} strokeWidth={1.75} aria-hidden="true" />
+              <h3>Garder le lien</h3>
+              <p>Une fois la demande de contact acceptée, échangez par message privé.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          {!skills.loading && latestSkills.length > 0 && (
-            <ul className="skill-list">
-              {latestSkills.map((skill) => (
-                <SkillListItem key={skill.id} skill={skill} />
-              ))}
-            </ul>
-          )}
+      <section className="home-section" aria-labelledby="skills-title">
+        <div className="page-container home-skills">
+          <img
+            className="home-skills__photo"
+            src="/images/mains-argile.webp"
+            alt="Deux paires de mains façonnent ensemble un pot sur un tour de potier"
+            loading="lazy"
+          />
+          <div>
+            <p className="section-head__eyebrow">Compétences</p>
+            <h2 id="skills-title">Ce que les membres savent faire</h2>
 
-          {!skills.loading && latestSkills.length === 0 && (
-            <EmptyState icon={Lightbulb} title="Les premières compétences arrivent">
-              {skills.error
-                ? "Les compétences n'ont pas pu être chargées pour le moment."
-                : 'Les membres premium peuvent publier ce qu’ils savent faire et à quel tarif.'}
-            </EmptyState>
-          )}
+            {skills.loading && <div className="skeleton mt-4" style={{ height: 200 }} aria-hidden="true" />}
+
+            {!skills.loading && latestSkills.length > 0 && (
+              <ul className="skill-list">
+                {latestSkills.map((skill) => (
+                  <SkillListItem key={skill.id} skill={skill} />
+                ))}
+              </ul>
+            )}
+
+            {!skills.loading && latestSkills.length === 0 && (
+              <div className="mt-4">
+                <EmptyState icon={Lightbulb} title="Les premières compétences arrivent">
+                  {skills.error
+                    ? 'Les compétences n’ont pas pu être chargées pour le moment.'
+                    : 'Les membres premium peuvent publier ce qu’ils savent faire et à quel tarif.'}
+                </EmptyState>
+              </div>
+            )}
+
+            <Button to="/skills" variant="ghost" className="mt-3">
+              Toutes les compétences
+              <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          </div>
         </div>
       </section>
 
       {!isAuthenticated && (
-        <section className="home-join">
-          <div className="page-container home-join__inner">
-            <div>
-              <h2>Votre place est déjà prête</h2>
-              <p>Créez votre compte en quelques minutes, comme membre ou comme organisateur.</p>
-            </div>
-            <div className="home-join__actions">
-              <Button to="/register">Créer mon compte</Button>
-              <Button to="/login" variant="secondary">
-                J’ai déjà un compte
-              </Button>
+        <section className="home-section home-section--tight">
+          <div className="page-container">
+            <div className="join-band">
+              <div className="join-band__text">
+                <HeartHandshake size={32} strokeWidth={1.75} aria-hidden="true" />
+                <h2>Votre place est déjà prête</h2>
+                <p>Créez votre compte en quelques minutes, comme membre ou comme organisateur.</p>
+                <div className="join-band__actions">
+                  <Button to="/register" variant="light">
+                    Créer mon compte
+                  </Button>
+                  <Button to="/login" variant="outline-light">
+                    J’ai déjà un compte
+                  </Button>
+                </div>
+              </div>
+              <img src="/images/discussion-atelier.webp" alt="" loading="lazy" />
             </div>
           </div>
         </section>
