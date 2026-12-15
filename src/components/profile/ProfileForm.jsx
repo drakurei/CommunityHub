@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useCallback, useState } from 'react'
+import { useForm, useWatch } from 'react-hook-form'
 import { useDispatch } from 'react-redux'
 import Button from '../common/Button'
 import Notice from '../common/Notice'
 import FormField from '../forms/FormField'
+import AvatarPicker from '../forms/AvatarPicker'
 import { userUpdated } from '../../features/auth/authSlice'
 import { notify } from '../../features/notifications/notificationsSlice'
 import { getMe, updateProfile } from '../../services/userService'
@@ -32,8 +33,13 @@ export default function ProfileForm({ user }) {
     register,
     handleSubmit,
     setError,
+    setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: toFormValues(user) })
+
+  const [avatar, pseudo] = useWatch({ control, name: ['avatar', 'pseudo'] })
+  const chooseAvatar = useCallback((url) => setValue('avatar', url, { shouldDirty: true }), [setValue])
 
   const onSubmit = async (values) => {
     setApiError(null)
@@ -73,9 +79,10 @@ export default function ProfileForm({ user }) {
         {(props) => <input {...props} type="email" autoComplete="email" {...register('email', rules.email)} />}
       </FormField>
 
-      <FormField label="Avatar" error={errors.avatar} hint="Adresse d'une image en ligne" optional full>
-        {(props) => <input {...props} type="text" placeholder="https://…" {...register('avatar')} />}
-      </FormField>
+      <div className="field field--full">
+        <input type="hidden" {...register('avatar')} />
+        <AvatarPicker value={avatar} onChange={chooseAvatar} pseudo={pseudo} />
+      </div>
 
       <div className="field field--full profile-status">
         <p className="field__label">Statut</p>
