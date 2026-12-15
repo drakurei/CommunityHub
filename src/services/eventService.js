@@ -88,3 +88,27 @@ export async function sendEventMessage(eventId, message) {
   const payload = await api.post('/events/message.php', { event_id: eventId, message })
   return { message: payload.message }
 }
+
+// Le site reverse le prix des inscriptions à l'organisateur,
+// après une commission de 10 % (règle du TP).
+export const PLATFORM_FEE_RATE = 0.1
+
+export function isPaidEvent(event) {
+  return event?.price_type === 'payant' && Number(event.price) > 0
+}
+
+// Sépare les événements en cours ou à venir de ceux qui sont terminés.
+export function splitByDate(events, now = new Date()) {
+  return {
+    current: events.filter((event) => !isEventPast(event, now)),
+    past: events.filter((event) => isEventPast(event, now)),
+  }
+}
+
+// Argent généré par un événement payant pour son organisateur.
+export function getEventRevenue(event) {
+  const participants = getRegisteredCount(event) ?? 0
+  const gross = isPaidEvent(event) ? participants * Number(event.price) : 0
+  const fee = Math.round(gross * PLATFORM_FEE_RATE * 100) / 100
+  return { participants, gross, fee, net: Math.round((gross - fee) * 100) / 100 }
+}

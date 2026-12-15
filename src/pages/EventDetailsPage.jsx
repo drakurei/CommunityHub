@@ -8,7 +8,7 @@ import PageLoader from '../components/common/PageLoader'
 import EventInfo from '../components/events/EventInfo'
 import EventMessages from '../components/events/EventMessages'
 import EventRegistration from '../components/events/EventRegistration'
-import { selectCurrentUser, selectIsAuthenticated } from '../features/auth/authSlice'
+import { selectCurrentUser, selectIsAuthenticated, selectIsPremium } from '../features/auth/authSlice'
 import useFetch from '../hooks/useFetch'
 import { canEditEvent, getEvent, getRegisteredCount, isEventPast } from '../services/eventService'
 import '../styles/pages/events.css'
@@ -27,6 +27,7 @@ export default function EventDetailsPage() {
   const { id } = useParams()
   const user = useSelector(selectCurrentUser)
   const isAuthenticated = useSelector(selectIsAuthenticated)
+  const isPremium = useSelector(selectIsPremium)
   const request = useCallback(() => getEvent(id), [id])
   const { data, error, loading, reload } = useFetch(request)
 
@@ -67,6 +68,7 @@ export default function EventDetailsPage() {
             <EventRegistration
               event={event}
               isAuthenticated={isAuthenticated}
+              isPremium={isPremium}
               isRegistered={isUserRegistered(event, user)}
               isFull={isFull}
               onRegistered={reload}

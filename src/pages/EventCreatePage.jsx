@@ -1,16 +1,35 @@
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import Notice from '../components/common/Notice'
 import PageHeader from '../components/common/PageHeader'
 import PageLoader from '../components/common/PageLoader'
+import PremiumRequired from '../components/common/PremiumRequired'
 import EventForm from '../components/events/EventForm'
+import { selectIsAdmin, selectIsPremium } from '../features/auth/authSlice'
 import { notify } from '../features/notifications/notificationsSlice'
 import useFetch from '../hooks/useFetch'
 import { getCategories } from '../services/categoryService'
 import { createEvent } from '../services/eventService'
 import '../styles/pages/events.css'
 
+// Proposer un événement est réservé aux membres premium (et aux administrateurs).
 export default function EventCreatePage() {
+  const canCreate = useSelector(selectIsPremium) || useSelector(selectIsAdmin)
+  if (!canCreate) {
+    return (
+      <div className="event-form-page">
+        <PageHeader eyebrow="Agenda" title="Créer un événement" />
+        <PremiumRequired>
+          Seuls les membres premium peuvent proposer un événement. Passez à l’offre premium pour organiser vos
+          ateliers, sorties ou soirées.
+        </PremiumRequired>
+      </div>
+    )
+  }
+  return <EventCreateForm />
+}
+
+function EventCreateForm() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const categories = useFetch(getCategories)
@@ -27,7 +46,12 @@ export default function EventCreatePage() {
       <PageHeader eyebrow="Agenda" title="Créer un événement" />
       {categories.loading && <PageLoader />}
       {categories.error && <Notice type="error" error={categories.error} />}
-      {categories.data && <EventForm categories={categories.data} submitLabel="Créer l'événement" onSubmit={handleSubmit} />}
+      {categories.data?.length === 0 && (
+        <Notice type="info">
+          Aucune catégorie n’existe encore : un administrateur doit en créer avant qu’un événement puisse être proposé.
+        </Notice>
+      )}
+      {categories.data?.length > 0 && <EventForm categories={categories.data} submitLabel="Créer l'événement" onSubmit={handleSubmit} />}
     </div>
   )
 }
