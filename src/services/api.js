@@ -54,10 +54,15 @@ export function repairEncoding(text) {
   }
 }
 
-async function readJson(response) {
+async function readJson(response, sentToken) {
   try {
     return await response.json()
   } catch {
+    // Sans token, l'API plante sur les routes protégées et renvoie une page
+    // d'erreur PHP au lieu d'un JSON 401 : on la traite comme une connexion requise.
+    if (!sentToken) {
+      throw new ApiError(DEFAULT_MESSAGES[401], { status: 401 })
+    }
     throw new ApiError('Le serveur a renvoyé une réponse illisible.', {
       status: response.status,
     })
@@ -92,7 +97,7 @@ export async function apiRequest(path, { method = 'GET', body, params } = {}) {
     throw new ApiError('Impossible de joindre le serveur. Vérifiez votre connexion internet.')
   }
 
-  const payload = await readJson(response)
+  const payload = await readJson(response, Boolean(token))
 
   if (!response.ok || payload?.success === false) {
     if (response.status === 401 && token && unauthorizedHandler) {
