@@ -950,3 +950,18 @@ select.field__control {
     height: 72px;
   }
 }
+
+/* ---------- Fonctionnalité réservée aux premium ---------- */
+.premium-required {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-6);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-soft);
+}
+
+.premium-required__title {
+  color: var(--dark);
+  font-size: var(--text-md);
+}

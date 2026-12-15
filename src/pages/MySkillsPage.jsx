@@ -7,7 +7,7 @@ import EmptyState from '../components/common/EmptyState'
 import Notice from '../components/common/Notice'
 import SkillList from '../components/skills/SkillList'
 import SkillForm from '../components/skills/SkillForm'
-import PremiumRequired from '../components/skills/PremiumRequired'
+import PremiumRequired from '../components/common/PremiumRequired'
 import useFetch from '../hooks/useFetch'
 import { selectCurrentUser, selectIsPremium } from '../features/auth/authSlice'
 import { notify } from '../features/notifications/notificationsSlice'
@@ -52,7 +52,12 @@ export default function MySkillsPage() {
           <h2 id="new-skill" className="skills-workspace__title">
             Nouvelle compétence
           </h2>
-          {isPremium ? <SkillForm onCreated={handleCreated} /> : <PremiumRequired />}
+          {isPremium ? <SkillForm onCreated={handleCreated} /> : (
+            <PremiumRequired>
+              Seuls les membres premium peuvent publier des compétences. Passez à l’offre premium pour proposer les
+              vôtres avec un tarif journalier.
+            </PremiumRequired>
+          )}
         </section>
       </div>
     </>
