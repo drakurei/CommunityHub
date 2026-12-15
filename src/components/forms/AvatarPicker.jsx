@@ -12,11 +12,11 @@ export default function AvatarPicker({ value, onChange, pseudo }) {
     if (!value) onChange(proposals[0])
   }, [value, proposals, onChange])
 
-  const showOthers = () => {
-    const next = getAvatarProposals()
-    setProposals(next)
-    onChange(next[0])
-  }
+  // L'avatar choisi reste toujours visible dans la grille, même s'il ne fait
+  // pas partie des propositions (avatar actuel du profil par exemple).
+  const choices = value && !proposals.includes(value) ? [value, ...proposals.slice(0, -1)] : proposals
+
+  const showOthers = () => setProposals(getAvatarProposals())
 
   return (
     <div className="avatar-picker">
@@ -29,7 +29,7 @@ export default function AvatarPicker({ value, onChange, pseudo }) {
       <fieldset className="avatar-picker__choices">
         <legend className="field__label">Choisissez votre avatar</legend>
         <div className="avatar-picker__grid">
-          {proposals.map((url, index) => (
+          {choices.map((url, index) => (
             <label key={url} className="avatar-picker__option">
               <input
                 type="radio"
