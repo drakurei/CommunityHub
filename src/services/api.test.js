@@ -35,6 +35,16 @@ describe('services/api', () => {
     expect(payload.data).toEqual({ user: { id: 7, pseudo: 'azerty' } })
   })
 
+  it('traite une réponse illisible sans token comme une connexion requise', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: () => Promise.reject(new SyntaxError('Unexpected token <')),
+    })
+
+    await expect(api.get('/users/index.php')).rejects.toMatchObject({ status: 401 })
+  })
+
   it("ajoute le token d'authentification quand il existe", async () => {
     storeToken('abc123')
     mockFetchResponse(200, { success: true })
