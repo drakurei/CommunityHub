@@ -46,20 +46,6 @@
   width: 100%;
 }
 
-.premium-required {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: start;
-  padding: var(--space-6);
-  border: 1px solid var(--hairline-strong);
-  color: var(--text-soft);
-}
-
-.premium-required__title {
-  color: var(--dark);
-  font-size: var(--text-md);
-}
-
 @media (max-width: 767px) {
   .skill-filters,
   .skills-workspace {

@@ -56,6 +56,11 @@ export function getDateParts(value) {
 
 const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
 
+// Montant d'argent, même nul (0,00 €), pour les gains et commissions.
+export function formatAmount(amount) {
+  return euro.format(Number(amount) || 0)
+}
+
 export function formatPrice(amount) {
   const value = Number(amount)
   if (!value) return 'Gratuit'

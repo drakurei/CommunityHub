@@ -14,7 +14,7 @@ export async function fetchContacts() {
   return toList(payload.data, 'contacts')
 }
 
-export const fetchUpcomingEvents = (userId) => getEvents({ registered_user_id: userId, date_filter: 'upcoming' })
+export const fetchRegisteredEvents = (userId) => getEvents({ registered_user_id: userId })
 export const fetchCreatedEvents = (userId) => getEvents({ creator_id: userId })
 export const fetchUserSkills = (userId) => getSkills(userId)
 

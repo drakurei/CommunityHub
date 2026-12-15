@@ -2,49 +2,85 @@ import { useCallback } from 'react'
 import { useSelector } from 'react-redux'
 import CountBlock from '../components/dashboard/CountBlock'
 import DashboardWelcome from '../components/dashboard/DashboardWelcome'
-import EventsBlock from '../components/dashboard/EventsBlock'
 import MessagesBlock from '../components/dashboard/MessagesBlock'
+import SplitEventsBlock from '../components/dashboard/SplitEventsBlock'
+import PremiumRequired from '../components/common/PremiumRequired'
+import LikeOrganizerButton from '../components/events/LikeOrganizerButton'
 import {
   fetchContacts,
   fetchCreatedEvents,
-  fetchUpcomingEvents,
+  fetchRegisteredEvents,
   fetchUserSkills,
   isPendingContact,
 } from '../components/dashboard/dashboardRequests'
-import { selectCurrentUser } from '../features/auth/authSlice'
-import { isOrganizer } from '../utils/userRoles'
+import { selectCurrentUser, selectIsPremium } from '../features/auth/authSlice'
+import { getCreatorId } from '../services/eventService'
 import '../styles/pages/dashboard.css'
 
 const countPending = (contacts) => contacts.filter(isPendingContact).length
 const pendingLabel = (n) => (n > 1 ? 'demandes de contact en attente' : 'demande de contact en attente')
 const skillsLabel = (n) => (n > 1 ? 'compétences proposées' : 'compétence proposée')
 
+const REGISTRATION_LABELS = {
+  current: 'En cours et à venir',
+  currentEmpty: 'Aucune inscription en cours.',
+  past: 'Passées',
+  pastEmpty: 'Aucune inscription passée.',
+}
+
+const CREATED_LABELS = {
+  current: 'En cours et à venir',
+  currentEmpty: 'Aucun événement en cours.',
+  past: 'Passés',
+  pastEmpty: 'Aucun événement passé.',
+}
+
+// Après un événement, le participant peut voter pour son organisateur
+// (sauf s'il l'a organisé lui-même).
+function renderLike(userId) {
+  return function LikeAction(event) {
+    const organizerId = getCreatorId(event)
+    if (!organizerId || String(organizerId) === String(userId)) return null
+    return <LikeOrganizerButton organizerId={organizerId} />
+  }
+}
+
 export default function DashboardPage() {
   const user = useSelector(selectCurrentUser)
+  const isPremium = useSelector(selectIsPremium)
   const fetchSkills = useCallback(() => fetchUserSkills(user.id), [user.id])
+  const fetchRegistrations = useCallback(() => fetchRegisteredEvents(user.id), [user.id])
+  const fetchCreations = useCallback(() => fetchCreatedEvents(user.id), [user.id])
 
   return (
     <div className="dashboard">
       <DashboardWelcome user={user} />
 
-      <EventsBlock
-        title="Mes prochains événements"
-        userId={user.id}
-        fetchEvents={fetchUpcomingEvents}
-        emptyText="Vous n’êtes inscrit à aucun événement à venir."
-        link="/events"
-        linkLabel="Voir les événements"
-      />
-
-      {isOrganizer(user) && (
-        <EventsBlock
-          title="Mes événements créés"
-          userId={user.id}
-          fetchEvents={fetchCreatedEvents}
-          emptyText="Vous n’avez pas encore créé d’événement."
-          link="/events/create"
-          linkLabel="Créer un événement"
-        />
+      {isPremium ? (
+        <>
+          <SplitEventsBlock
+            title="Mes inscriptions"
+            fetchEvents={fetchRegistrations}
+            labels={REGISTRATION_LABELS}
+            link="/events"
+            linkLabel="Voir les événements"
+            renderPastAction={renderLike(user.id)}
+          />
+          <SplitEventsBlock
+            title="Mes événements"
+            fetchEvents={fetchCreations}
+            labels={CREATED_LABELS}
+            link="/events/create"
+            linkLabel="Proposer un événement"
+          />
+        </>
+      ) : (
+        <section className="dash-block" aria-label="Événements">
+          <PremiumRequired>
+            Avec l’offre premium, inscrivez-vous aux événements, proposez les vôtres et suivez ici vos inscriptions et
+            vos événements, en cours comme passés.
+          </PremiumRequired>
+        </section>
       )}
 
       <MessagesBlock userId={user.id} />

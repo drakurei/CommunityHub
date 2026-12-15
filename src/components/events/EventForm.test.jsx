@@ -12,7 +12,10 @@ function fillValidForm() {
   fireEvent.change(screen.getByLabelText(/Nom de l'événement/), { target: { value: ' Yoga au parc ' } })
   fireEvent.change(screen.getByLabelText(/Catégorie/), { target: { value: '2' } })
   fireEvent.change(screen.getByLabelText(/Début/), { target: { value: '2027-03-10T18:00' } })
-  fireEvent.change(screen.getByLabelText(/Fin/), { target: { value: '2027-03-10T20:00' } })
+  fireEvent.change(screen.getByLabelText(/Fin/), { target: { value: '2027-03-11T20:00' } })
+  fireEvent.change(screen.getByLabelText(/Présentation/), {
+    target: { value: 'Une heure de yoga doux en plein air.' },
+  })
 }
 
 function renderForm(onSubmit = vi.fn().mockResolvedValue()) {
@@ -30,13 +33,23 @@ describe('EventForm', () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
-  it('refuse une date de fin avant le début', async () => {
+  it('refuse une date de fin le même jour que le début', async () => {
     const onSubmit = renderForm()
     fillValidForm()
-    fireEvent.change(screen.getByLabelText(/Fin/), { target: { value: '2027-03-10T17:00' } })
+    fireEvent.change(screen.getByLabelText(/Fin/), { target: { value: '2027-03-10T23:00' } })
     await userEvent.click(screen.getByRole('button', { name: 'Créer' }))
 
-    expect(await screen.findByText('La fin doit être après le début.')).toBeInTheDocument()
+    expect(await screen.findByText('La fin doit être au moins le lendemain du début.')).toBeInTheDocument()
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('exige une présentation', async () => {
+    const onSubmit = renderForm()
+    fillValidForm()
+    fireEvent.change(screen.getByLabelText(/Présentation/), { target: { value: 'Court' } })
+    await userEvent.click(screen.getByRole('button', { name: 'Créer' }))
+
+    expect(await screen.findByText(/20 caractères au moins/)).toBeInTheDocument()
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
@@ -74,9 +87,9 @@ describe('EventForm', () => {
       price: 0,
       max_participants: 20,
       start_date: '2027-03-10 18:00:00',
-      end_date: '2027-03-10 20:00:00',
+      end_date: '2027-03-11 20:00:00',
       image: '',
-      introduction: '',
+      introduction: 'Une heure de yoga doux en plein air.',
     })
   })
 

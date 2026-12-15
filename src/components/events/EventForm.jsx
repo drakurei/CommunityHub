@@ -171,9 +171,11 @@ export default function EventForm({ event, categories, submitLabel, onSubmit }) 
             type="datetime-local"
             {...register('end_date', {
               required: 'Indiquez la date de fin.',
+              // La fin doit tomber un autre jour que le début (au plus tôt le lendemain).
               validate: (value) => {
                 const start = getValues('start_date')
-                return !start || value > start || 'La fin doit être après le début.'
+                if (!start) return true
+                return value.slice(0, 10) > start.slice(0, 10) || 'La fin doit être au moins le lendemain du début.'
               },
             })}
           />
@@ -184,8 +186,16 @@ export default function EventForm({ event, categories, submitLabel, onSubmit }) 
         {(props) => <input {...props} type="text" placeholder="https://…" {...register('image')} />}
       </FormField>
 
-      <FormField label="Présentation" optional full>
-        {(props) => <textarea {...props} rows={5} {...register('introduction')} />}
+      <FormField label="Présentation" error={errors.introduction} hint="Présentez l’événement en quelques lignes" required full>
+        {(props) => (
+          <textarea
+            {...props}
+            rows={5}
+            {...register('introduction', {
+              validate: (value) => value.trim().length >= 20 || 'Présentez l’événement en 20 caractères au moins.',
+            })}
+          />
+        )}
       </FormField>
 
       <div className="field--full">
