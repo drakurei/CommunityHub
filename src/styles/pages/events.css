@@ -50,7 +50,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
 }
 
@@ -92,14 +92,14 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 400;
 }
 
 .event-info__row dd {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 
 .event-detail__registration,
@@ -132,7 +132,7 @@
 .event-messages__meta {
   margin-bottom: var(--space-1);
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
 }
 
@@ -180,7 +180,7 @@
 
 .event-registration__price {
   color: var(--dark);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-xl);
   font-weight: 500;
 }

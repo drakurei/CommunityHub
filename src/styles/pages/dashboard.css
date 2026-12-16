@@ -12,7 +12,7 @@
 .dash-welcome__meta,
 .dash-row__mono,
 .dash-count__number {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 
 .dash-welcome__meta {
@@ -45,7 +45,7 @@
 .dash-block__link,
 .dash-block__retry {
   color: var(--primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   text-decoration: underline;
 }
@@ -131,7 +131,7 @@
   border: 1px solid var(--hairline-strong);
   background: none;
   color: var(--primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   cursor: pointer;
 }

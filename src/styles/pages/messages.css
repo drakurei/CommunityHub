@@ -39,7 +39,7 @@
 .message-list__meta,
 .message-reader__meta {
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-xs);
 }
 

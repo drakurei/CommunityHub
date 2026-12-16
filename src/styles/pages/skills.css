@@ -10,7 +10,7 @@
   display: block;
   margin-bottom: var(--space-1);
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-xs);
 }
 

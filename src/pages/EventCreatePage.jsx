@@ -14,7 +14,9 @@ import '../styles/pages/events.css'
 
 // Proposer un événement est réservé aux membres premium (et aux administrateurs).
 export default function EventCreatePage() {
-  const canCreate = useSelector(selectIsPremium) || useSelector(selectIsAdmin)
+  const premium = useSelector(selectIsPremium)
+  const admin = useSelector(selectIsAdmin)
+  const canCreate = premium || admin
   if (!canCreate) {
     return (
       <div className="event-form-page">
