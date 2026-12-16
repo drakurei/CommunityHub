@@ -217,7 +217,7 @@
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   transition: color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
 }
@@ -268,7 +268,7 @@
 
 .register-form__count {
   color: var(--coral);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-stretch: 100%;
   font-weight: 500;

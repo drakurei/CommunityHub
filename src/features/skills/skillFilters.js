@@ -1,5 +1,5 @@
 export const SORT_OPTIONS = [
-  { value: 'default', label: 'Ordre de l’API' },
+  { value: 'default', label: 'Par défaut' },
   { value: 'price-asc', label: 'Prix croissant' },
   { value: 'price-desc', label: 'Prix décroissant' },
 ]

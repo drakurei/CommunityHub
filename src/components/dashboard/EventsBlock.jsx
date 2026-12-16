@@ -4,7 +4,7 @@ import DashboardBlock from './DashboardBlock'
 import useFetch from '../../hooks/useFetch'
 import { formatDateTime } from '../../utils/formatters'
 
-// Liste d'événements en lignes : date en monospace, titre en lien.
+// Liste d'événements en lignes : date puis titre en lien.
 export default function EventsBlock({ title, userId, fetchEvents, emptyText, link, linkLabel }) {
   const request = useCallback(() => fetchEvents(userId), [fetchEvents, userId])
   const state = useFetch(request)
