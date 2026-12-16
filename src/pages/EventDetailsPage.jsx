@@ -111,7 +111,7 @@ export default function EventDetailsPage() {
   return (
     <div className="page event-detail-page">
       <div className="page-container">
-        <Link to="/events" className="event-detail__back">
+        <Link to="/events" className="back-link">
           <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
           Tous les événements
         </Link>
