@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import * as authService from '../../services/authService'
 import { clearStoredToken, getStoredToken, storeToken } from '../../utils/tokenStorage'
 import { toSerializableError } from '../../utils/apiErrors'
-import { isAdmin, isPremium } from '../../utils/userRoles'
+import { canCreateEvents, isAdmin, isPremium } from '../../utils/userRoles'
 
 export const loginUser = createAsyncThunk('auth/login', async (credentials, { dispatch, rejectWithValue }) => {
   try {
@@ -101,5 +101,6 @@ export const selectIsAuthenticated = (state) => Boolean(state.auth.token && stat
 export const selectSessionChecked = (state) => state.auth.sessionChecked
 export const selectIsPremium = (state) => isPremium(state.auth.user)
 export const selectIsAdmin = (state) => isAdmin(state.auth.user)
+export const selectCanCreateEvents = (state) => canCreateEvents(state.auth.user)
 
 export default authSlice.reducer

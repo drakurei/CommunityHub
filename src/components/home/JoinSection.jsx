@@ -21,7 +21,7 @@ export default function JoinSection() {
           loading="lazy"
         />
         <div className="join-frame__body">
-          <p>Créez votre compte comme membre pour participer, ou comme organisateur pour proposer vos événements.</p>
+          <p>Créez votre compte pour rejoindre la communauté. Vous pourrez ensuite devenir organisateur et proposer vos événements.</p>
           <div className="join-frame__actions">
             <Button to="/register" block>
               Créer mon compte

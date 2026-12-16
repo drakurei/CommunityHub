@@ -59,7 +59,7 @@ Réservées aux membres connectés :
 - `/messages` messagerie privée (uniquement avec les contacts acceptés)
 - `/my-skills` mes compétences (création réservée aux premium)
 - `/premium` passage premium et historique des paiements
-- `/events/create` création, `/events/:id/edit` modification (organisateur de l'événement ou administrateur)
+- `/events/create` création (organisateurs validés et administrateurs, avec un compte premium), `/events/:id/edit` modification (organisateur de l'événement ou administrateur)
 - `/admin` gestion des catégories et des statuts des membres (administrateurs)
 
 ## Organisation du code

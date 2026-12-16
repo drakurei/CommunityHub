@@ -13,7 +13,7 @@ import {
   fetchUserSkills,
   isPendingContact,
 } from '../components/dashboard/dashboardRequests'
-import { selectCurrentUser, selectIsPremium } from '../features/auth/authSlice'
+import { selectCanCreateEvents, selectCurrentUser, selectIsPremium } from '../features/auth/authSlice'
 import { getCreatorId } from '../services/eventService'
 import '../styles/pages/dashboard.css'
 
@@ -48,6 +48,7 @@ function renderLike(userId) {
 export default function DashboardPage() {
   const user = useSelector(selectCurrentUser)
   const isPremium = useSelector(selectIsPremium)
+  const canCreateEvents = useSelector(selectCanCreateEvents)
   const fetchSkills = useCallback(() => fetchUserSkills(user.id), [user.id])
   const fetchRegistrations = useCallback(() => fetchRegisteredEvents(user.id), [user.id])
   const fetchCreations = useCallback(() => fetchCreatedEvents(user.id), [user.id])
@@ -70,15 +71,15 @@ export default function DashboardPage() {
             title="Mes événements"
             fetchEvents={fetchCreations}
             labels={CREATED_LABELS}
-            link="/events/create"
+            link={canCreateEvents ? '/events/create' : undefined}
             linkLabel="Proposer un événement"
           />
         </>
       ) : (
         <section className="dash-block" aria-label="Événements">
           <PremiumRequired>
-            Avec l’offre premium, inscrivez-vous aux événements, proposez les vôtres et suivez ici vos inscriptions et
-            vos événements, en cours comme passés.
+            Avec l’offre premium, inscrivez-vous aux événements et suivez ici vos inscriptions. Vous pourrez aussi
+            proposer vos événements, une fois validé comme organisateur par un administrateur.
           </PremiumRequired>
         </section>
       )}
