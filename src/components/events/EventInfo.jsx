@@ -1,23 +1,33 @@
-import { CalendarDays, MapPin, Monitor, Tag, UserRound, Users, Wallet } from 'lucide-react'
-import { formatDateTime, formatPrice } from '../../utils/formatters'
-import { getCategoryName, getCreatorName, getRegisteredCount } from '../../services/eventService'
+import { CalendarDays, MapPin, Monitor, UserRound } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { formatLongDate, formatTime } from '../../utils/formatters'
+import { getCreatorId, getCreatorName } from '../../services/eventService'
 
-// Liste des informations pratiques d'un événement.
+function DateValue({ date }) {
+  return (
+    <>
+      {formatLongDate(date)}
+      <span className="event-info__time"> à {formatTime(date)}</span>
+    </>
+  )
+}
+
+// Informations pratiques : dates, lieu et organisateur.
+// Le tarif et les places sont dans le bloc d'inscription.
 export default function EventInfo({ event }) {
   const isOnline = event.event_type === 'distanciel'
-  const registered = getRegisteredCount(event)
-  const places = event.max_participants
-    ? `${registered ?? 0} inscrit${registered > 1 ? 's' : ''} sur ${event.max_participants} places`
-    : null
+  const creatorId = getCreatorId(event)
+  const creatorName = getCreatorName(event)
 
   const rows = [
-    { icon: CalendarDays, label: 'Début', value: formatDateTime(event.start_date) },
-    { icon: CalendarDays, label: 'Fin', value: formatDateTime(event.end_date) },
+    { icon: CalendarDays, label: 'Début', value: event.start_date && <DateValue date={event.start_date} /> },
+    { icon: CalendarDays, label: 'Fin', value: event.end_date && <DateValue date={event.end_date} /> },
     { icon: isOnline ? Monitor : MapPin, label: 'Lieu', value: isOnline ? 'En ligne' : 'Sur place' },
-    { icon: Wallet, label: 'Tarif', value: event.price_type === 'payant' ? formatPrice(event.price) : 'Gratuit' },
-    { icon: Users, label: 'Places', value: places },
-    { icon: UserRound, label: 'Organisateur', value: getCreatorName(event) },
-    { icon: Tag, label: 'Catégorie', value: getCategoryName(event) },
+    {
+      icon: UserRound,
+      label: 'Organisateur',
+      value: creatorName && (creatorId ? <Link to={`/members/${creatorId}`}>{creatorName}</Link> : creatorName),
+    },
   ].filter((row) => row.value)
 
   return (

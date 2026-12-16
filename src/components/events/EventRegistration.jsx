@@ -63,7 +63,6 @@ export default function EventRegistration({ event, isAuthenticated, isPremium, i
 
       {isPaid && (
         <div className="event-registration__payment">
-          <p className="event-registration__price">{formatAmount(price)}</p>
           <p>
             Paiement par carte via Stripe. Le paiement est simulé : aucun montant n’est réellement débité.
           </p>

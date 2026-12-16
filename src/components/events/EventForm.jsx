@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import FormField from '../forms/FormField'
 import Button from '../common/Button'
 import Notice from '../common/Notice'
+import EventImagePicker from './EventImagePicker'
+import { isImageUrl } from '../../services/eventImages'
 import { toApiDateTime, toDateTimeLocal } from '../../utils/formatters'
 import { toSerializableError } from '../../utils/apiErrors'
 
@@ -91,6 +93,8 @@ export default function EventForm({ event, categories, submitLabel, onSubmit }) 
   } = useForm({ defaultValues: toFormValues(event) })
 
   const isPaid = useWatch({ control, name: 'price_type' }) === 'payant'
+  const categoryId = useWatch({ control, name: 'event_category_id' })
+  const category = categories.find(({ id }) => String(id) === String(categoryId))
 
   const submit = async (values) => {
     setApiError(null)
@@ -103,12 +107,6 @@ export default function EventForm({ event, categories, submitLabel, onSubmit }) 
 
   return (
     <form className="form-grid" onSubmit={handleSubmit(submit)} noValidate>
-      {apiError && (
-        <div className="field--full">
-          <Notice type="error" error={apiError} />
-        </div>
-      )}
-
       <FormField label="Nom de l'événement" error={errors.name} required full>
         {(props) => <input {...props} type="text" {...register('name', { required: "Indiquez le nom de l'événement." })} />}
       </FormField>
@@ -182,9 +180,21 @@ export default function EventForm({ event, categories, submitLabel, onSubmit }) 
         )}
       </FormField>
 
-      <FormField label="Image" hint="Adresse complète d'une image en ligne" optional full>
-        {(props) => <input {...props} type="text" placeholder="https://…" {...register('image')} />}
-      </FormField>
+      <Controller
+        control={control}
+        name="image"
+        rules={{
+          validate: (value) => !value.trim() || isImageUrl(value) || 'L’adresse doit commencer par http:// ou https://.',
+        }}
+        render={({ field }) => (
+          <EventImagePicker
+            value={field.value}
+            onChange={field.onChange}
+            categoryName={category?.name}
+            error={errors.image}
+          />
+        )}
+      />
 
       <FormField label="Présentation" error={errors.introduction} hint="Présentez l’événement en quelques lignes" required full>
         {(props) => (
@@ -197,6 +207,13 @@ export default function EventForm({ event, categories, submitLabel, onSubmit }) 
           />
         )}
       </FormField>
+
+      {/* Près du bouton, pour être vue sans remonter en haut du formulaire */}
+      {apiError && (
+        <div className="field--full">
+          <Notice type="error" error={apiError} />
+        </div>
+      )}
 
       <div className="field--full">
         <Button type="submit" loading={isSubmitting}>

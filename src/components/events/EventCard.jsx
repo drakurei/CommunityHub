@@ -1,43 +1,21 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Monitor } from 'lucide-react'
 import DateStub from './DateStub'
+import EventCover from './EventCover'
+import { getCategoryName, getCreatorName } from '../../services/eventService'
 import { formatPrice } from '../../utils/formatters'
-
-const MEDIA_TONES = ['coral', 'rose', 'primary']
-
-function getCategoryName(event) {
-  return event.category_name ?? event.category?.name ?? 'Événement'
-}
-
-function getOrganizerName(event) {
-  return event.creator_pseudo ?? event.organizer_pseudo ?? event.pseudo ?? event.creator?.pseudo
-}
-
-// L'API stocke l'image sous forme de texte : on l'affiche seulement
-// si c'est une URL complète, sinon on garde un aplat de couleur.
-function getImageUrl(event) {
-  return event.image && /^https?:\/\//.test(event.image) ? event.image : null
-}
 
 export default function EventCard({ event }) {
   const isOnline = event.event_type === 'distanciel'
   const PlaceIcon = isOnline ? Monitor : MapPin
-  const imageUrl = getImageUrl(event)
-  const tone = MEDIA_TONES[Number(event.event_category_id ?? event.id ?? 0) % MEDIA_TONES.length]
-  const organizer = getOrganizerName(event)
+  const organizer = getCreatorName(event)
 
   return (
     <article className="event-card">
       <Link to={`/events/${event.id}`} className="event-card__link">
-        <div className={`event-card__media event-card__media--${tone}`}>
-          {imageUrl ? (
-            <img src={imageUrl} alt="" loading="lazy" />
-          ) : (
-            <span className="event-card__category-art" aria-hidden="true">
-              {getCategoryName(event)}
-            </span>
-          )}
-          <span className="event-card__badge">{getCategoryName(event)}</span>
+        <div className="event-card__media">
+          <EventCover event={event} width={640} lazy />
+          <span className="event-card__badge">{getCategoryName(event) ?? 'Événement'}</span>
         </div>
 
         <div className="event-card__body">
