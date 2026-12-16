@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import EventsPage from './EventsPage'
 import EventDetailsPage from './EventDetailsPage'
 import EventEditPage from './EventEditPage'
+import EventCreatePage from './EventCreatePage'
 import { getEvents, getEvent } from '../services/eventService'
 import { guestState, memberState, renderWithProviders } from '../test/renderWithProviders'
 
@@ -41,13 +42,13 @@ describe('EventsPage', () => {
     await vi.waitFor(() => expect(getEvents).toHaveBeenLastCalledWith(expect.objectContaining({ price_type: 'payant' })))
   })
 
-  it('montre le bouton de création seulement aux utilisateurs connectés', async () => {
-    const { unmount } = renderWithProviders(<EventsPage />, { preloadedState: guestState })
+  it('montre le bouton de création seulement aux organisateurs validés', async () => {
+    const { unmount } = renderWithProviders(<EventsPage />, { preloadedState: memberState({ is_premium: 1 }) })
     await screen.findByText('Aucun événement trouvé')
     expect(screen.queryByText('Créer un événement')).not.toBeInTheDocument()
     unmount()
 
-    renderWithProviders(<EventsPage />, { preloadedState: memberState() })
+    renderWithProviders(<EventsPage />, { preloadedState: memberState({ user_status_id: 2, is_premium: 1 }) })
     expect(await screen.findByText('Créer un événement')).toBeInTheDocument()
   })
 })
@@ -76,6 +77,26 @@ describe('EventDetailsPage', () => {
     await screen.findByRole('heading', { name: 'Atelier cuisine' })
     expect(screen.queryByRole('link', { name: /Modifier/ })).not.toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /Connectez-vous/ })[0]).toHaveAttribute('href', '/login')
+  })
+})
+
+describe('EventCreatePage', () => {
+  const FORM = "Nom de l'événement"
+  const PREMIUM = 'Réservé aux membres premium'
+  const ORGANIZER = 'Réservé aux organisateurs validés'
+
+  it.each([
+    ['membre simple', { user_status_id: 1, is_premium: 0 }, PREMIUM],
+    ['membre premium non validé', { user_status_id: 1, is_premium: 1 }, ORGANIZER],
+    ['organisateur sans premium', { user_status_id: 2, is_premium: 0 }, PREMIUM],
+    ['organisateur validé', { user_status_id: 2, is_premium: 1 }, FORM],
+    ['administrateur premium', { user_status_id: 3, is_premium: 1 }, FORM],
+  ])('%s', async (_name, user, expected) => {
+    renderWithProviders(<EventCreatePage />, { preloadedState: memberState(user) })
+
+    expect(await screen.findByText(expected, { exact: false })).toBeInTheDocument()
+    const others = [FORM, PREMIUM, ORGANIZER].filter((text) => text !== expected)
+    others.forEach((text) => expect(screen.queryByText(text, { exact: false })).not.toBeInTheDocument())
   })
 })
 
