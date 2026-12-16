@@ -34,6 +34,12 @@ export function canBecomeOrganizer(user) {
   return isPremium(user)
 }
 
+// Créer un événement : organisateur validé ou administrateur.
+// Le premium reste nécessaire, car l'API le refuse sinon, même à un administrateur.
+export function canCreateEvents(user) {
+  return isOrganizer(user) && isPremium(user)
+}
+
 export function getDisplayName(user) {
   if (!user) return ''
   const fullName = [user.firstname, user.lastname].filter(Boolean).join(' ')

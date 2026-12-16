@@ -9,7 +9,7 @@ import PageHeader from '../components/common/PageHeader'
 import PageLoader from '../components/common/PageLoader'
 import EventCard from '../components/events/EventCard'
 import EventFilters from '../components/events/EventFilters'
-import { selectIsAuthenticated } from '../features/auth/authSlice'
+import { selectCanCreateEvents } from '../features/auth/authSlice'
 import useFetch from '../hooks/useFetch'
 import { getCategories } from '../services/categoryService'
 import { getEvents } from '../services/eventService'
@@ -18,7 +18,7 @@ import '../styles/pages/events.css'
 const FILTER_NAMES = ['q', 'category_id', 'type', 'price_type', 'date_filter']
 
 export default function EventsPage() {
-  const isAuthenticated = useSelector(selectIsAuthenticated)
+  const canCreate = useSelector(selectCanCreateEvents)
   const [searchParams, setSearchParams] = useSearchParams()
 
   const filters = Object.fromEntries(FILTER_NAMES.map((name) => [name, searchParams.get(name) ?? '']))
@@ -44,7 +44,7 @@ export default function EventsPage() {
           title="Événements"
           lead="Trouvez un événement par mot-clé, catégorie, lieu, tarif ou date."
           actions={
-            isAuthenticated && (
+            canCreate && (
               <Button to="/events/create">
                 <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
                 Créer un événement

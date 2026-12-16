@@ -16,7 +16,7 @@ function Stat({ label, value }) {
 }
 
 // Argent généré par les inscriptions payantes et statistiques des événements.
-export default function EarningsPanel({ userId }) {
+export default function EarningsPanel({ userId, canCreateEvents }) {
   const request = useCallback(() => getEvents({ creator_id: userId }), [userId])
   const { data, error, loading } = useFetch(request)
 
@@ -31,7 +31,8 @@ export default function EarningsPanel({ userId }) {
 
       {data && data.length === 0 && (
         <p className="earnings__empty">
-          Vous n’avez pas encore proposé d’événement. <Link to="/events/create">Proposer un événement</Link>
+          Vous n’avez pas encore proposé d’événement.{' '}
+          {canCreateEvents && <Link to="/events/create">Proposer un événement</Link>}
         </p>
       )}
 
