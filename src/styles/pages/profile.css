@@ -12,7 +12,7 @@
 }
 
 .profile-status__value {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 
 @media (max-width: 640px) {
@@ -67,7 +67,7 @@
 .earnings-stat dd {
   margin: 0;
   color: var(--dark);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-xl);
   font-weight: 500;
 }
@@ -91,12 +91,12 @@
 
 .earnings-table thead th {
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: 500;
 }
 
 .earnings-table td {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   white-space: nowrap;
 }
 

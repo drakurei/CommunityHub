@@ -40,9 +40,9 @@ h2 {
   font-size: var(--text-xl);
 }
 
-/* Les titres de carte passent en monospace, plus discrets */
+/* Les titres de carte utilisent la police de texte, plus discrète */
 h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-lg);
   font-weight: 500;
   font-stretch: 100%;

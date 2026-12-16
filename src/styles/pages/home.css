@@ -38,7 +38,7 @@
 .hero-frame__lead {
   max-width: 40ch;
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.55;
 }
@@ -94,7 +94,7 @@
 
 .hero-ticket__label {
   color: var(--coral);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-xs);
 }
 
@@ -158,7 +158,7 @@
   color: var(--rose-light);
 }
 
-/* Introduction centrée : petite ligne en monospace puis grand titre */
+/* Introduction centrée : petite ligne puis grand titre */
 .section-intro {
   display: grid;
   justify-items: center;
@@ -170,7 +170,7 @@
 .section-intro__eyebrow {
   margin-bottom: var(--space-4);
   color: var(--text-soft);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 1rem;
 }
 
@@ -190,7 +190,7 @@
 }
 
 .section-intro__lead--mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 
 .home-section--dark .section-intro__eyebrow,
@@ -304,7 +304,7 @@
   flex-shrink: 0;
   width: 28px;
   color: var(--coral);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
 }
 

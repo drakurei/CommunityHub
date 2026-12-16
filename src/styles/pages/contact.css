@@ -16,7 +16,7 @@
   padding: var(--space-3);
   border: 1px solid var(--hairline-strong);
   background: var(--paper);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   white-space: pre-wrap;
   overflow-wrap: anywhere;

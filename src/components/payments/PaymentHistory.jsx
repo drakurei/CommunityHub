@@ -5,6 +5,11 @@ const METHOD_LABELS = {
   cheque: 'Chèque',
 }
 
+// Statut renvoyé par l'API ; un statut inconnu est affiché tel quel.
+const STATUS_LABELS = {
+  paid: 'Payé',
+}
+
 export default function PaymentHistory({ payments }) {
   return (
     <ul className="payment-list">
@@ -13,7 +18,7 @@ export default function PaymentHistory({ payments }) {
           <span className="payment-item__date">{formatDateTime(payment.date) || 'Date inconnue'}</span>
           <span className="payment-item__amount">{formatPrice(payment.amount)}</span>
           <span>{METHOD_LABELS[payment.method] ?? payment.method ?? 'Méthode inconnue'}</span>
-          <span className="payment-item__status">{payment.status ?? 'Statut inconnu'}</span>
+          <span className="payment-item__status">{STATUS_LABELS[payment.status] ?? payment.status ?? 'Statut inconnu'}</span>
         </li>
       ))}
     </ul>
