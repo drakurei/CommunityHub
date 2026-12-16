@@ -5,30 +5,42 @@ import { ArrowLeft, Pencil } from 'lucide-react'
 import Button from '../components/common/Button'
 import Notice from '../components/common/Notice'
 import PageLoader from '../components/common/PageLoader'
+import DateStub from '../components/events/DateStub'
+import EventCover from '../components/events/EventCover'
 import EventInfo from '../components/events/EventInfo'
 import EventMessages from '../components/events/EventMessages'
+import EventPlaces from '../components/events/EventPlaces'
 import EventRegistration from '../components/events/EventRegistration'
 import { selectCurrentUser, selectIsAuthenticated, selectIsPremium } from '../features/auth/authSlice'
 import useFetch from '../hooks/useFetch'
-import { canEditEvent, getEvent, getRegisteredCount, isEventPast } from '../services/eventService'
+import { findEventImage } from '../services/eventImages'
+import {
+  canEditEvent,
+  getCategoryName,
+  getEvent,
+  getRegisteredCount,
+  isEventPast,
+  isPaidEvent,
+  isRegisteredToEvent,
+} from '../services/eventService'
+import { formatPrice } from '../utils/formatters'
 import '../styles/pages/events.css'
-
-function hasImageUrl(event) {
-  return Boolean(event.image) && /^https?:\/\//.test(event.image)
-}
-
-// À vérifier quand l'API répondra : indicateur d'inscription de l'utilisateur.
-function isUserRegistered(event, user) {
-  if (event.is_registered !== undefined) return Boolean(Number(event.is_registered))
-  return Boolean(user) && Array.isArray(event.participants) && event.participants.some((p) => String(p.id ?? p.user_id) === String(user.id))
-}
 
 export default function EventDetailsPage() {
   const { id } = useParams()
   const user = useSelector(selectCurrentUser)
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const isPremium = useSelector(selectIsPremium)
-  const request = useCallback(() => getEvent(id), [id])
+  const userId = user?.id
+
+  const request = useCallback(async () => {
+    const [details, isRegistered] = await Promise.all([
+      getEvent(id),
+      // Si cette vérification échoue, la page reste lisible.
+      userId ? isRegisteredToEvent(id, userId).catch(() => false) : false,
+    ])
+    return { ...details, isRegistered }
+  }, [id, userId])
   const { data, error, loading, reload } = useFetch(request)
 
   let content
@@ -39,14 +51,25 @@ export default function EventDetailsPage() {
   } else if (!data?.event) {
     content = <Notice type="info">Cet événement est introuvable.</Notice>
   } else {
-    const { event, messages } = data
+    const { event, messages, isRegistered } = data
     const registered = getRegisteredCount(event)
     const isFull = Boolean(event.max_participants) && registered !== null && registered >= Number(event.max_participants)
+    const photo = findEventImage(event.image)
+    const category = getCategoryName(event)
 
     content = (
-      <>
+      <article className="event-detail">
+        <figure className="event-detail__figure">
+          <EventCover event={event} width={1600} className="event-detail__cover" />
+          {photo && <figcaption>Photo : {photo.author}, Unsplash</figcaption>}
+        </figure>
+
         <header className="event-detail__header">
-          <h1>{event.name}</h1>
+          <DateStub date={event.start_date} />
+          <div className="event-detail__heading">
+            {category && <p className="event-detail__category">{category}</p>}
+            <h1>{event.name}</h1>
+          </div>
           {canEditEvent(event, user) && (
             <Button to={`/events/${event.id}/edit`} variant="secondary" size="sm">
               <Pencil size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -55,13 +78,17 @@ export default function EventDetailsPage() {
           )}
         </header>
 
-        {hasImageUrl(event) && <img className="event-detail__image" src={event.image} alt="" />}
-        {event.introduction && <p className="event-detail__intro">{event.introduction}</p>}
+        <div className="event-detail__main">
+          {event.introduction && <p className="event-detail__intro">{event.introduction}</p>}
+          <EventInfo event={event} />
+        </div>
 
-        <EventInfo event={event} />
-
-        <section className="event-detail__registration" aria-labelledby="event-registration-title">
-          <h2 id="event-registration-title">Inscription</h2>
+        <aside className="event-detail__booking" aria-labelledby="event-registration-title">
+          <h2 id="event-registration-title" className="event-detail__booking-title">
+            Inscription
+          </h2>
+          <p className="event-detail__price tabular">{isPaidEvent(event) ? formatPrice(event.price) : 'Gratuit'}</p>
+          <EventPlaces event={event} />
           {isEventPast(event) ? (
             <Notice type="info">Cet événement est terminé.</Notice>
           ) : (
@@ -69,21 +96,21 @@ export default function EventDetailsPage() {
               event={event}
               isAuthenticated={isAuthenticated}
               isPremium={isPremium}
-              isRegistered={isUserRegistered(event, user)}
+              isRegistered={isRegistered}
               isFull={isFull}
               onRegistered={reload}
             />
           )}
-        </section>
+        </aside>
 
         <EventMessages eventId={event.id} messages={messages} isAuthenticated={isAuthenticated} onSent={reload} />
-      </>
+      </article>
     )
   }
 
   return (
-    <div className="page">
-      <div className="page-container event-detail">
+    <div className="page event-detail-page">
+      <div className="page-container">
         <Link to="/events" className="event-detail__back">
           <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
           Tous les événements

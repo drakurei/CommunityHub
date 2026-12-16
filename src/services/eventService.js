@@ -56,6 +56,13 @@ export async function getEvents(filters = {}) {
   return toList(payload.data, 'events')
 }
 
+// La fiche d'un événement n'indique pas si l'utilisateur y est inscrit :
+// on le retrouve dans la liste de ses inscriptions.
+export async function isRegisteredToEvent(eventId, userId) {
+  const events = await getEvents({ registered_user_id: userId })
+  return events.some((event) => String(event.id) === String(eventId))
+}
+
 // Renvoie l'événement et ses messages (s'ils sont dans la réponse).
 export async function getEvent(id) {
   const payload = await api.get('/events/show.php', { id })
@@ -74,7 +81,7 @@ export async function createEvent(values) {
 }
 
 export async function updateEvent(id, values) {
-  const payload = await api.post('/events/update.php', { ...values, id })
+  const payload = await api.post('/events/update.php', { ...values, event_id: Number(id) })
   return { id: getSavedEventId(payload) ?? id, message: payload.message }
 }
 
