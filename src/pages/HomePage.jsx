@@ -23,7 +23,7 @@ export default function HomePage() {
   return (
     <div className="home">
       <HomeHero isAuthenticated={isAuthenticated} nextEvent={upcomingEvents[0]} />
-      <AgendaSection events={upcomingEvents.slice(0, 4)} loading={events.loading} error={events.error} />
+      <AgendaSection events={upcomingEvents.slice(0, 3)} loading={events.loading} error={events.error} />
       <StepsSection />
       <SkillsSection skills={(skills.data ?? []).slice(0, 3)} loading={skills.loading} error={skills.error} />
       {!isAuthenticated && <JoinSection />}

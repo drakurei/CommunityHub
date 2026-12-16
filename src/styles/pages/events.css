@@ -44,14 +44,6 @@
   padding-top: var(--space-6);
 }
 
-.event-detail__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-  font-size: var(--text-sm);
-}
-
 /* Deux colonnes : le contenu à gauche, l'inscription qui suit le défilement à droite */
 .event-detail {
   display: grid;
