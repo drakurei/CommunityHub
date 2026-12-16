@@ -5,18 +5,16 @@ import PageHeader from '../components/common/PageHeader'
 import PageLoader from '../components/common/PageLoader'
 import PremiumRequired from '../components/common/PremiumRequired'
 import EventForm from '../components/events/EventForm'
-import { selectIsAdmin, selectIsPremium } from '../features/auth/authSlice'
+import { selectIsPremium } from '../features/auth/authSlice'
 import { notify } from '../features/notifications/notificationsSlice'
 import useFetch from '../hooks/useFetch'
 import { getCategories } from '../services/categoryService'
 import { createEvent } from '../services/eventService'
 import '../styles/pages/events.css'
 
-// Proposer un événement est réservé aux membres premium (et aux administrateurs).
+// Proposer un événement est réservé aux membres premium : l'API refuse aussi un administrateur non premium.
 export default function EventCreatePage() {
-  const premium = useSelector(selectIsPremium)
-  const admin = useSelector(selectIsAdmin)
-  const canCreate = premium || admin
+  const canCreate = useSelector(selectIsPremium)
   if (!canCreate) {
     return (
       <div className="event-form-page">
