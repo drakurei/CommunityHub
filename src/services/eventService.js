@@ -1,5 +1,6 @@
 import { api } from './api'
 import { toList } from '../utils/apiData'
+import { toSearchText } from '../utils/text'
 import { isAdmin } from '../utils/userRoles'
 
 // Les noms de champs de l'API ne sont pas encore confirmés : toutes les
@@ -49,11 +50,20 @@ function cleanFilters(filters) {
   return Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== '' && value != null))
 }
 
-// Filtres acceptés par l'API : category_id, q, type, price_type,
-// date_filter, creator_id, registered_user_id. Ils se combinent.
-export async function getEvents(filters = {}) {
+function matchesSearch(event, query) {
+  const text = [event.name, event.introduction, getCategoryName(event), getCreatorName(event)].join(' ')
+  return toSearchText(text).includes(query)
+}
+
+// Filtres envoyés à l'API : category_id, type, price_type, date_filter,
+// creator_id, registered_user_id. Ils se combinent.
+// Le mot-clé `q` est cherché ici : avec ce paramètre, l'API renvoie
+// une réponse qui n'est pas du JSON.
+export async function getEvents({ q, ...filters } = {}) {
   const payload = await api.get('/events/index.php', cleanFilters(filters))
-  return toList(payload.data, 'events')
+  const events = toList(payload.data, 'events')
+  const query = toSearchText(q)
+  return query ? events.filter((event) => matchesSearch(event, query)) : events
 }
 
 // La fiche d'un événement n'indique pas si l'utilisateur y est inscrit :

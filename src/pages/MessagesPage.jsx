@@ -85,7 +85,9 @@ export default function MessagesPage() {
               <MessageList messages={list} box={box} selectedId={selected?.id} onSelect={setSelected} />
             )
           )}
-          <MessageReader message={list.find((item) => item.id === selected?.id)} box={box} />
+          {!messages.loading && list.length > 0 && (
+            <MessageReader message={list.find((item) => item.id === selected?.id)} box={box} />
+          )}
         </section>
 
         <section className="messages-compose" aria-label="Écrire un message">
