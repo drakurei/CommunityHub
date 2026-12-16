@@ -1,3 +1,5 @@
+import { toSearchText } from '../../utils/text'
+
 export const SORT_OPTIONS = [
   { value: 'default', label: 'Par défaut' },
   { value: 'price-asc', label: 'Prix croissant' },
@@ -5,8 +7,7 @@ export const SORT_OPTIONS = [
 ]
 
 function matchesQuery(skill, query) {
-  const text = `${skill.title ?? ''} ${skill.description ?? ''}`.toLowerCase()
-  return text.includes(query.trim().toLowerCase())
+  return toSearchText(`${skill.title ?? ''} ${skill.description ?? ''}`).includes(toSearchText(query))
 }
 
 // Recherche et tri côté client, sans modifier le tableau reçu.
