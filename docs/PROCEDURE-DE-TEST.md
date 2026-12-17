@@ -111,7 +111,8 @@ Pour chaque ligne, noter **OK** ou **KO** dans la colonne Résultat. En cas de K
 | --- | --- | --- | --- |
 | R1 | Passer en largeur 375 px (F12, mode mobile) et parcourir les pages | Rien ne dépasse en largeur, le menu s'ouvre et se ferme | |
 | R2 | Page Événements ouverte : couper le réseau (F12, onglet Réseau, Hors connexion) et changer un filtre | Un message d'erreur et un bouton Réessayer, pas de fausse liste vide | |
-| R3 | Connecté, réseau coupé : ouvrir une page, rétablir le réseau, recharger | On est toujours connecté | |
+| R3 | Connecté : bloquer l'adresse `qyklv804.webmo.me` (F12, onglet Réseau, Bloquer l'URL), recharger la page, débloquer, recharger | On est toujours connecté | |
+| R4 | Accueil ouvert : couper le réseau et cliquer sur Compétences | Un message d'erreur, pas une page blanche | |
 
 ## 4. Suivi des problèmes
 
