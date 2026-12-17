@@ -7,18 +7,18 @@ import SplitEventsBlock from '../components/dashboard/SplitEventsBlock'
 import PremiumRequired from '../components/common/PremiumRequired'
 import LikeOrganizerButton from '../components/events/LikeOrganizerButton'
 import {
-  fetchContacts,
   fetchCreatedEvents,
   fetchRegisteredEvents,
   fetchUserSkills,
-  isPendingContact,
 } from '../components/dashboard/dashboardRequests'
 import { selectCanCreateEvents, selectCurrentUser, selectIsPremium } from '../features/auth/authSlice'
+import { getContacts } from '../services/contactService'
 import { getCreatorId } from '../services/eventService'
 import '../styles/pages/dashboard.css'
 
-const countPending = (contacts) => contacts.filter(isPendingContact).length
-const pendingLabel = (n) => (n > 1 ? 'demandes de contact en attente' : 'demande de contact en attente')
+// Même règle que l'onglet « Demandes reçues » de la page Membres.
+const countReceived = (contacts) => contacts.filter((contact) => !contact.accepted && contact.direction === 'received').length
+const receivedLabel = (n) => (n > 1 ? 'demandes de contact reçues' : 'demande de contact reçue')
 const skillsLabel = (n) => (n > 1 ? 'compétences proposées' : 'compétence proposée')
 
 const REGISTRATION_LABELS = {
@@ -50,6 +50,7 @@ export default function DashboardPage() {
   const isPremium = useSelector(selectIsPremium)
   const canCreateEvents = useSelector(selectCanCreateEvents)
   const fetchSkills = useCallback(() => fetchUserSkills(user.id), [user.id])
+  const fetchContacts = useCallback(() => getContacts(user.id), [user.id])
   const fetchRegistrations = useCallback(() => fetchRegisteredEvents(user.id), [user.id])
   const fetchCreations = useCallback(() => fetchCreatedEvents(user.id), [user.id])
 
@@ -89,8 +90,8 @@ export default function DashboardPage() {
       <CountBlock
         title="Demandes de contact"
         fetchList={fetchContacts}
-        count={countPending}
-        label={pendingLabel}
+        count={countReceived}
+        label={receivedLabel}
         link="/contacts"
         linkLabel="Voir les contacts"
       />

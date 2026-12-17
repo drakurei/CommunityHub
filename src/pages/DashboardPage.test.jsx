@@ -21,7 +21,15 @@ describe('DashboardPage', () => {
           }),
         )
       if (url.includes('/skills/')) return Promise.resolve(ok({ skills: [{ id: 1 }, { id: 2 }] }))
-      return Promise.resolve(ok({ contacts: [{ id: 1, status: 'pending' }, { id: 2, status: 'accepted' }] }))
+      return Promise.resolve(
+        ok({
+          contacts: [
+            { id: 1, status: 'pending', sender_id: 7, receiver_id: 1 },
+            { id: 2, status: 'pending', sender_id: 1, receiver_id: 8 },
+            { id: 3, status: 'accepted', sender_id: 9, receiver_id: 1 },
+          ],
+        }),
+      )
     })
   })
 
@@ -31,7 +39,8 @@ describe('DashboardPage', () => {
     expect(await screen.findByText('Messages indisponibles')).toBeInTheDocument()
     expect((await screen.findAllByText('Atelier poterie')).length).toBeGreaterThan(0)
     expect(await screen.findByText('compétences proposées')).toBeInTheDocument()
-    expect(screen.getByText('demande de contact en attente')).toBeInTheDocument()
+    // La demande envoyée par l'utilisateur et le contact accepté ne comptent pas.
+    expect(screen.getByText('demande de contact reçue')).toHaveTextContent('1 demande de contact reçue')
   })
 
   it('sépare les événements en cours et passés, avec un vote pour l’organisateur', async () => {
