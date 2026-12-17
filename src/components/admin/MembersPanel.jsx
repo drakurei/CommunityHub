@@ -9,10 +9,11 @@ import useFetch from '../../hooks/useFetch'
 import { selectCurrentUser } from '../../features/auth/authSlice'
 import { notify } from '../../features/notifications/notificationsSlice'
 import { getUsers } from '../../services/userService'
+import { toSearchText } from '../../utils/text'
 
 function matches(member, search) {
-  const text = [member.pseudo, member.firstname, member.lastname, member.email].join(' ').toLowerCase()
-  return text.includes(search.trim().toLowerCase())
+  const text = [member.pseudo, member.firstname, member.lastname, member.email].join(' ')
+  return toSearchText(text).includes(toSearchText(search))
 }
 
 export default function MembersPanel() {

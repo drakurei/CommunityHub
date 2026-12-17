@@ -28,6 +28,16 @@ describe('ContactsPage', () => {
     expect(await screen.findByText('Connectez-vous pour voir cette page')).toBeInTheDocument()
   })
 
+  it('trouve un membre sans tenir compte des accents', async () => {
+    getContacts.mockResolvedValue([])
+    renderWithProviders(<ContactsPage />, { preloadedState: memberState() })
+
+    await userEvent.type(await screen.findByLabelText('Rechercher un membre'), 'LEA MARTIN')
+
+    expect(screen.getByText('Léa Martin')).toBeInTheDocument()
+    expect(screen.getByText('1 membre')).toBeInTheDocument()
+  })
+
   it('n’annonce l’acceptation qu’après la réponse de l’API', async () => {
     getContacts.mockResolvedValueOnce([pendingRequest]).mockResolvedValueOnce([{ ...pendingRequest, accepted: true }])
     let answer

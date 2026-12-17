@@ -2,17 +2,17 @@ import { useState } from 'react'
 import { Search, Users } from 'lucide-react'
 import EmptyState from '../common/EmptyState'
 import MemberRow from './MemberRow'
+import { toSearchText } from '../../utils/text'
 import { getDisplayName } from '../../utils/userRoles'
 
 function matches(member, term) {
-  const text = [getDisplayName(member), member.pseudo, member.city].join(' ').toLowerCase()
-  return text.includes(term)
+  return toSearchText([getDisplayName(member), member.pseudo, member.city].join(' ')).includes(term)
 }
 
 // Annuaire des membres avec recherche par nom, pseudo ou ville (côté client).
 export default function MemberDirectory({ members, currentUserId }) {
   const [search, setSearch] = useState('')
-  const term = search.trim().toLowerCase()
+  const term = toSearchText(search)
   const visible = members.filter((member) => matches(member, term))
 
   return (
