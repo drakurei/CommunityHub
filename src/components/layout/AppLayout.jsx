@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
+import ErrorBoundary from '../common/ErrorBoundary'
 import ToastStack from '../common/ToastStack'
 import PageLoader from '../common/PageLoader'
 
@@ -21,9 +22,11 @@ export default function AppLayout() {
       <Header />
       <main id="main-content" className="app-main">
         {/* L'en-tête reste affiché pendant le chargement d'une page */}
-        <Suspense fallback={<PageLoader label="Chargement de la page" />}>
-          <Outlet />
-        </Suspense>
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<PageLoader label="Chargement de la page" />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <Footer />
       <ToastStack />
