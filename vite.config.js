@@ -6,10 +6,10 @@ export default defineConfig({
   base: process.env.VITE_BASE_PATH || '/',
   plugins: [react()],
   test: {
-    environment: 'jsdom',
+    environment: 'jsdom', // simule le navigateur : Vitest s'exécute dans Node.js
     dir: 'src',
     globals: true,
-    setupFiles: './src/test/setup.js',
+    setupFiles: './src/setUpTests.js',
     css: false,
     // Les tests n'utilisent jamais la vraie clé ni la vraie API.
     env: {
