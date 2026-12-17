@@ -39,8 +39,8 @@ La clé n'est jamais écrite dans le code source et le fichier `.env` est ignor�
 | `npm run dev` | Serveur de développement (http://localhost:5173) |
 | `npm run build` | Build de production dans `dist/` |
 | `npm run preview` | Aperçu du build |
-| `npm test` | Lance les tests une fois |
-| `npm run test:watch` | Tests en mode surveillance |
+| `npm test` | Lance les tests et les relance à chaque modification |
+| `npm run test:run` | Lance les tests une seule fois |
 | `npm run lint` | Lint du code |
 
 ## Pages
