@@ -3,15 +3,10 @@ import { getEvents } from '../../services/eventService'
 import { getSkills } from '../../services/skillService'
 import { toList } from '../../utils/apiData'
 
-// Appels locaux au tableau de bord : pas de service dédié pour ces deux endpoints.
+// Requêtes utilisées par les blocs du tableau de bord.
 export async function fetchMessages() {
   const payload = await api.get('/messages/index.php')
   return toList(payload.data, 'messages')
-}
-
-export async function fetchContacts() {
-  const payload = await api.get('/contacts/index.php')
-  return toList(payload.data, 'contacts')
 }
 
 export const fetchRegisteredEvents = (userId) => getEvents({ registered_user_id: userId })
@@ -37,8 +32,4 @@ export function lastReceivedMessages(messages, userId, count = 3) {
     .filter((message) => !message.sender_id || Number(message.sender_id) !== Number(userId))
     .sort((a, b) => String(getMessageDate(b) ?? '').localeCompare(String(getMessageDate(a) ?? '')))
     .slice(0, count)
-}
-
-export function isPendingContact(contact) {
-  return ['pending', 'en_attente'].includes(String(contact.status ?? contact.contact_status ?? '').toLowerCase())
 }

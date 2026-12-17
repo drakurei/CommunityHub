@@ -93,7 +93,8 @@ export default function MessagesPage() {
         <section className="messages-compose" aria-label="Écrire un message">
           <h2>Écrire un message</h2>
           {(contactsError || usersError) && <Notice type="error" error={contactsError ?? usersError} />}
-          {contactsLoading ? (
+          {/* Pendant une actualisation, le formulaire reste affiché pour garder le message en cours */}
+          {contactsLoading && recipients.length === 0 ? (
             <PageLoader label="Chargement des contacts" />
           ) : (
             <MessageForm recipients={recipients} defaultReceiverId={defaultReceiverId} onSend={handleSend} />
