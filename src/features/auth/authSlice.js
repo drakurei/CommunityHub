@@ -52,6 +52,8 @@ const authSlice = createSlice({
     // Tant que le profil n'est pas rechargé, on ne sait pas si le token est valide.
     sessionChecked: !initialToken,
     sessionExpired: false,
+    // Erreur du serveur ou du réseau : la session n'a pas pu être vérifiée.
+    sessionError: null,
   },
   reducers: {
     sessionExpired(state) {
@@ -60,6 +62,12 @@ const authSlice = createSlice({
       state.token = null
       state.sessionChecked = true
       state.sessionExpired = true
+      state.sessionError = null
+    },
+    // App recharge le profil dès que la session est à vérifier.
+    sessionRetried(state) {
+      state.sessionChecked = false
+      state.sessionError = null
     },
     userUpdated(state, action) {
       state.user = { ...state.user, ...action.payload }
@@ -72,16 +80,23 @@ const authSlice = createSlice({
         state.user = action.payload.user
         state.sessionChecked = true
         state.sessionExpired = false
+        state.sessionError = null
       })
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
         state.user = action.payload
         state.sessionChecked = true
       })
-      .addCase(fetchCurrentUser.rejected, (state) => {
-        clearStoredToken()
+      .addCase(fetchCurrentUser.rejected, (state, action) => {
         state.user = null
-        state.token = null
         state.sessionChecked = true
+        // Seul un refus de l'API (401) ferme la session. Une panne ne prouve pas
+        // que le token est mauvais : on le garde pour réessayer.
+        if (action.payload?.status === 401) {
+          clearStoredToken()
+          state.token = null
+        } else if (state.token) {
+          state.sessionError = action.payload
+        }
       })
       .addCase(logoutUser.fulfilled, (state) => {
         state.user = null
@@ -94,11 +109,12 @@ const authSlice = createSlice({
   },
 })
 
-export const { sessionExpired, userUpdated } = authSlice.actions
+export const { sessionExpired, sessionRetried, userUpdated } = authSlice.actions
 
 export const selectCurrentUser = (state) => state.auth.user
 export const selectIsAuthenticated = (state) => Boolean(state.auth.token && state.auth.user)
 export const selectSessionChecked = (state) => state.auth.sessionChecked
+export const selectSessionError = (state) => state.auth.sessionError
 export const selectIsPremium = (state) => isPremium(state.auth.user)
 export const selectIsAdmin = (state) => isAdmin(state.auth.user)
 export const selectCanCreateEvents = (state) => canCreateEvents(state.auth.user)
