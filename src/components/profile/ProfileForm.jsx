@@ -44,14 +44,15 @@ export default function ProfileForm({ user }) {
   const onSubmit = async (values) => {
     setApiError(null)
     try {
-      const { user: updatedUser } = await updateProfile({
+      const profile = {
         ...values,
         pseudo: values.pseudo.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
-      })
-      // Si la réponse ne contient pas le profil, on le recharge.
-      dispatch(userUpdated(updatedUser ?? (await getMe())))
+      }
+      await updateProfile(profile)
+      // Le profil est enregistré : s'il ne peut pas être rechargé, on garde les valeurs envoyées.
+      dispatch(userUpdated(await getMe().catch(() => profile)))
       dispatch(notify({ type: 'success', message: 'Votre profil a été mis à jour.' }))
     } catch (error) {
       fieldErrorsFrom(error.errors).forEach(([name, message]) =>

@@ -40,6 +40,35 @@ describe('ProfileForm', () => {
     expect(store.getState().notifications[0]).toMatchObject({ type: 'success' })
   })
 
+  it('recharge le profil quand l’API confirme sans le renvoyer', async () => {
+    const reply = (body) => ({ ok: true, status: 200, json: () => Promise.resolve(body) })
+    globalThis.fetch = vi.fn(async (url) =>
+      url.includes('/users/update.php')
+        ? reply({ success: true, message: 'Profil modifié' })
+        : reply({ success: true, user: { ...user, city: 'Nantes' } }),
+    )
+    const { store } = renderWithProviders(<ProfileForm user={user} />, { preloadedState: memberState(user) })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer les modifications' }))
+
+    await waitFor(() => expect(store.getState().auth.user.city).toBe('Nantes'))
+  })
+
+  it('garde les valeurs enregistrées si le profil ne peut pas être rechargé', async () => {
+    globalThis.fetch = vi.fn(async (url) => {
+      if (url.includes('/users/me.php')) throw new TypeError('réseau coupé')
+      return { ok: true, status: 200, json: () => Promise.resolve({ success: true }) }
+    })
+    const { store } = renderWithProviders(<ProfileForm user={user} />, { preloadedState: memberState(user) })
+
+    await userEvent.clear(screen.getByLabelText(/Ville/))
+    await userEvent.type(screen.getByLabelText(/Ville/), 'Lille')
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer les modifications' }))
+
+    await waitFor(() => expect(store.getState().auth.user.city).toBe('Lille'))
+    expect(store.getState().notifications[0]).toMatchObject({ type: 'success' })
+  })
+
   it('n’affiche pas de succès quand l’API refuse et montre l’erreur du champ', async () => {
     mockFetch({ success: false, message: 'Données invalides', errors: { email: 'Adresse déjà utilisée' } })
     const { store } = renderWithProviders(<ProfileForm user={user} />, { preloadedState: memberState(user) })

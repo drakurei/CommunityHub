@@ -43,6 +43,8 @@ La clé n'est jamais écrite dans le code source et le fichier `.env` est ignor�
 | `npm run test:run` | Lance les tests une seule fois |
 | `npm run lint` | Lint du code |
 
+La procédure de test complète (automatique et manuelle) est dans [docs/PROCEDURE-DE-TEST.md](docs/PROCEDURE-DE-TEST.md).
+
 ## Pages
 
 Publiques :

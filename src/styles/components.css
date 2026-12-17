@@ -384,6 +384,13 @@ select.field__control {
   font-size: var(--text-sm);
 }
 
+/* Message d'erreur qui remplace une page entière */
+.page-error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
 .page-loader {
   display: grid;
   justify-items: center;
