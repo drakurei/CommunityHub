@@ -45,6 +45,11 @@ La clé n'est jamais écrite dans le code source et le fichier `.env` est ignor�
 
 La procédure de test complète (automatique et manuelle) est dans [docs/PROCEDURE-DE-TEST.md](docs/PROCEDURE-DE-TEST.md).
 
+## Mise en ligne
+
+- **GitHub Pages** : le site est publié automatiquement à chaque mise à jour de `main`, une fois les tests passés (voir `.github/workflows/deploy.yml`).
+- **Vercel** : importer le dépôt, choisir le preset Vite, puis ajouter les variables `VITE_API_URL` et `VITE_PROJECT_KEY`. Le fichier `vercel.json` renvoie toutes les adresses vers l'application.
+
 ## Pages
 
 Publiques :
